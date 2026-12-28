@@ -1,5 +1,5 @@
-const CACHE = "ciel-studio-hq-v2";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const CACHE = "ciel-studio-hq-v3";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./folder-icons.webp"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
