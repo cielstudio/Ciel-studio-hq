@@ -90,7 +90,7 @@ h3{font-size:14px;line-height:1.3;margin:0;font-weight:700;color:#533c2a}
 .folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 18px}
 .folder-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:3px 5px 8px;border:0;background:transparent;border-radius:17px;text-align:center;transition:background .18s,transform .18s}
 .folder-card:hover{background:rgba(255,254,250,.66);transform:translateY(-2px)}
-.folder-art{display:block;width:min(100%,152px);height:105px;background-image:url("./folder-library.webp");background-repeat:no-repeat;background-size:400% 200%;background-color:transparent;filter:drop-shadow(0 6px 6px rgba(68,45,27,.10));transition:transform .2s}
+.folder-art{display:block;width:min(100%,132px);aspect-ratio:1/1;height:auto;background-image:url("./folder-library.webp");background-repeat:no-repeat;background-size:400% 200%;background-color:transparent;filter:drop-shadow(0 6px 6px rgba(68,45,27,.10));transition:transform .2s}
 .folder-card:hover .folder-art{transform:translateY(-2px) rotate(-.6deg)}
 .art-ivory{background-position:0 0}.art-cognac{background-position:33.333% 0}.art-croc{background-position:66.666% 0}.art-powder{background-position:100% 0}
 .art-tweed{background-position:0 100%}.art-cocoa{background-position:33.333% 100%}.art-quilt{background-position:66.666% 100%}.art-stitch{background-position:100% 100%}
@@ -193,7 +193,7 @@ dialog::backdrop{background:rgba(58,43,30,.38);backdrop-filter:blur(4px)}
  .folder-grid{display:flex;overflow-x:auto;gap:9px;padding:3px 1px 9px;margin:0 -2px 9px;scroll-snap-type:x mandatory;scrollbar-width:none}
  .folder-grid::-webkit-scrollbar{display:none}
  .folder-card{flex:0 0 112px;width:112px;padding:3px 3px 8px;scroll-snap-align:start}
- .folder-art{width:108px;height:82px}.folder-name{font-size:9px;padding:5px 9px;margin-top:0}
+ .folder-art{width:100px;height:100px}.folder-name{font-size:9px;padding:5px 9px;margin-top:0}
  .folders-section{margin-bottom:14px}
  .home-board{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:9px}
  .panel,.card{padding:13px;border-radius:17px}
