@@ -10,179 +10,334 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Ciel Studio HQ</title>
-<style>
-:root{--bg:#f3eee5;--paper:#fffdf8;--paper2:#faf7f0;--ink:#353b3c;--muted:#858783;--blue:#d9ebf2;--blue2:#afd2e0;--blue3:#6f9eae;--line:#e7e0d5;--peach:#f1d8c8;--green:#dce8d8;--lav:#e8e1ef;--red:#f4d9d4;--shadow:0 12px 32px #55452b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Avenir Next",Avenir,ui-rounded,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue3);outline-offset:2px}
-.shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}.side{padding:25px 16px;background:#f7f3eb;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{font-size:25px;font-weight:780;letter-spacing:-1.3px;padding:4px 12px 25px}.brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:650;margin-top:3px}.nav{display:grid;gap:5px}.nav button{padding:11px 13px;text-align:left;background:transparent;border-radius:13px;color:#686e6c;transition:background .18s,transform .18s}.nav button.active,.nav button:hover{background:var(--blue);color:#35464e}.nav .ico{display:inline-block;width:25px}.sidefoot{margin-top:auto;padding:16px 12px 2px;color:var(--muted);font-size:11px}.main{padding:28px clamp(16px,3vw,44px);max-width:1700px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted)}h1{font-size:29px;letter-spacing:-1.1px;margin:3px 0;font-weight:720}h2{font-size:17px;margin:0}h3{font-size:15px;margin:0}.sub{color:var(--muted)}.pill{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 13px}.primary{background:var(--blue2);padding:10px 15px;border-radius:13px;font-weight:680;border:0}.primary:hover{background:#9fc8d8}.soft{background:#f3eee5;padding:9px 13px;border-radius:12px;border:1px solid var(--line)}.danger{background:var(--red);padding:8px 12px;border-radius:11px;border:0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.card,.panel{background:var(--paper);border:1px solid #eae4da;border-radius:19px;padding:17px;box-shadow:var(--shadow)}.metric{font-size:27px;font-weight:740;letter-spacing:-1px;margin-top:7px}.metriclabel{color:var(--muted);font-size:11px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.panelhead .tools{display:flex;align-items:center;gap:6px}.caltools{display:flex;align-items:center;gap:7px}.caltools button{background:#f3eee5;border-radius:10px;padding:7px 11px;border:0}.month{font-weight:700;min-width:145px;text-align:center}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:var(--muted);font-size:10px;padding:7px 0}.day{background:#fbf8f2;border-radius:11px;min-height:126px;max-height:190px;padding:7px;overflow-y:auto;overflow-x:hidden;border:1px solid transparent;scrollbar-width:thin}.day.muted{opacity:.42}.day.today{border-color:var(--blue2);background:#f0f8fa}.date{font-size:11px;font-weight:750;margin-bottom:5px;position:sticky;top:-7px;background:inherit;padding:1px 0;z-index:1}.event{display:block;width:100%;text-align:left;font-size:10px;padding:4px 6px;border-radius:7px;margin:3px 0;white-space:normal;line-height:1.23;background:var(--blue);border:0;overflow-wrap:anywhere}.event.post,.event.carousel{background:#f2dfd2}.event.story{background:#e2eadc}.event.film{background:var(--lav)}.event.published{opacity:.62;text-decoration:line-through}.event.inprogress{background:#fae9c9}.event.ready{background:#dcebdc}.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px}.stack{display:grid;gap:13px;align-content:start}.section{display:none;animation:fade .2s ease}.section.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:11px;min-width:0;color:var(--ink)}.toolbar .field{min-width:150px}.formrow{display:flex;gap:9px;flex-wrap:wrap}.formrow>*{flex:1}.clientgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.client{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;cursor:pointer;transition:.18s}.client:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a6cbd9;margin-right:7px}.client p{color:var(--muted);font-size:12px;margin:7px 0 0}.badge{display:inline-block;background:var(--green);padding:4px 8px;border-radius:99px;font-size:10px}.badge.blue{background:var(--blue)}.badge.peach{background:var(--peach)}.badge.lav{background:var(--lav)}.rowitem{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.rowitem:last-child{border:0}.rowitem .grow{flex:1;min-width:0}.rowitem small{display:block;color:var(--muted);margin-top:3px;font-size:11px}.rowitem .actions{display:flex;gap:5px;flex-wrap:wrap}.check{accent-color:#83b8cc;margin-top:4px}.empty{color:var(--muted);font-size:13px;padding:22px;text-align:center}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.progress{height:7px;background:#eee9e0;border-radius:9px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:var(--blue3);border-radius:9px}.note{font-size:12px;color:var(--muted);line-height:1.5}.metricline{display:flex;align-items:center;justify-content:space-between;gap:10px}.clientdetail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clientdetail .panel{box-shadow:none}.mobilebar{display:none}.hidden{display:none!important}.statusselect{font-size:11px;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:#fff}
-dialog{border:0;border-radius:23px;padding:0;width:min(560px,calc(100% - 24px));max-height:88vh;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #0003}dialog::backdrop{background:#353b3c55;backdrop-filter:blur(3px)}.modalinner{padding:23px;max-height:88vh;overflow:auto}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modalfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfields label{display:grid;gap:5px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.modalfields label.full{grid-column:1/-1}.modalfields input,.modalfields select,.modalfields textarea{width:100%;font-size:13px}.modalfields textarea{min-height:75px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.tiny{font-size:10px;color:var(--muted)}
-@media(max-width:980px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:13px;border:0;border-bottom:1px solid var(--line)}.brand{padding:2px 8px 12px;font-size:22px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidefoot{display:none}.main{padding:18px 13px}.grid2{grid-template-columns:1fr}.clientgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){.top{align-items:flex-start}.top .primary{padding:9px 11px;font-size:12px}h1{font-size:24px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px}.metric{font-size:23px}.day{min-height:90px;max-height:155px;padding:5px}.weekday{font-size:9px}.event{font-size:8px;padding:3px 4px}.month{min-width:115px;font-size:12px}.clientgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.client{padding:12px}.clientdetail{grid-template-columns:1fr}.modalfields{grid-template-columns:1fr}.modalfields label.full{grid-column:auto}.panel{padding:13px}}
-</style>
-<style>
 
-:root{--bg:#f4f0e7;--paper:#fffdf8;--paper2:#faf7f0;--ink:#4b3325;--muted:#907d6d;--blue:#e2eef3;--blue2:#bfd9e4;--blue3:#7d9eac;--line:#e7dfd3;--peach:#ead8c7;--green:#e2e8dd;--lav:#e9e1d8;--red:#efdcd6;--shadow:0 12px 35px rgba(87,62,43,.08)}
-body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,ui-rounded,system-ui,sans-serif;font-size:14px}
-.shell{grid-template-columns:224px minmax(0,1fr);background:var(--bg)}
-.side{background:#f8f5ed;border-right:1px solid #e8dfd2;padding:28px 17px}
-.brand{font-size:25px;letter-spacing:-1.3px;color:#60412e;font-weight:780}.brand small{color:#9a8877;letter-spacing:2.6px}
-.nav button{color:#796453;border-radius:13px;font-size:13px;padding:12px 14px}
-.nav button.active,.nav button:hover{background:#e2edf1;color:#4b3325}.nav button.active{box-shadow:inset 3px 0 #91b6c5}
-.main{max-width:1580px;padding:30px clamp(17px,3vw,48px) 55px}
-.top{margin-bottom:20px;align-items:center}.eyebrow{letter-spacing:1.65px;color:#9a8775;font-size:9px;font-weight:700}
-h1{font-size:29px;font-weight:730;letter-spacing:-1.25px;color:#4b3325}h2{font-size:19px;letter-spacing:-.45px;color:#523a2a}
-.sub,.note{color:#907d6d}
-.card,.panel{background:var(--paper);border:1px solid #e8e0d4;border-radius:23px;box-shadow:0 10px 28px rgba(78,56,39,.055);padding:19px}
-.primary{background:#c4dce6;color:#4c6570;border-radius:14px;font-weight:700;transition:transform .18s,background .18s}
-.primary:hover{background:#b4d2df;transform:translateY(-1px)}
-.soft,.pill,.caltools button{background:#f7f3eb;border:1px solid #e8dfd3;color:#705641;border-radius:13px}
-.badge{background:#e2e8dd;color:#5d6c56}.badge.blue{background:#e1edf2;color:#57717c}.badge.peach{background:#efe0d3;color:#805e49}
-.field{background:#fffefa;border-color:#e5ddd1;color:#523a2a;border-radius:12px}
-.day{background:#faf7f0;border-color:#eee7dd;border-radius:12px}.day.today{background:#eff6f8;border-color:#a9c7d3}
-.event{border-radius:8px;color:#4d3a2d}.event.story{background:#e4eadf}.event.post,.event.carousel{background:#eee0d3}.event.film{background:#e3eaf0}
-.event.ready{background:#dce9df}.event.inprogress{background:#f1e5d4}
-.welcome-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(235px,.65fr);gap:22px;align-items:center;padding:25px 28px;border:1px solid #e8dfd3;border-radius:27px;background:linear-gradient(112deg,#fffdf8 0%,#f8f3e9 74%,#f0f3ef 100%);box-shadow:0 12px 35px rgba(87,62,43,.06);margin-bottom:25px}
-.welcome-copy h2{font-size:clamp(25px,3vw,38px);line-height:1.1;margin:8px 0 10px;letter-spacing:-1.5px}
-.welcome-copy p{color:#8e7866;font-size:13px;max-width:480px;margin:0}
-.welcome-aside{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mini-summary{background:#fffdf8;border:1px solid #ebe3d8;border-radius:16px;padding:12px 11px;min-width:0}
-.mini-summary span{font-size:10px;color:#9a8775;display:block;min-height:28px}.mini-summary b{font-size:24px;color:#634832;letter-spacing:-.7px}
-.folders-section{margin:0 0 23px}.folders-heading{display:flex;align-items:end;justify-content:space-between;margin:0 2px 12px}
-.folders-heading h2{margin:3px 0 0}
-.folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.folder-card{display:flex;flex-direction:column;align-items:center;min-width:0;padding:10px 10px 12px;border:1px solid #e8dfd3;border-radius:21px;background:rgba(255,253,248,.88);box-shadow:0 8px 20px rgba(78,56,39,.045);transition:transform .2s,box-shadow .2s,border-color .2s;text-align:center}
-.folder-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(78,56,39,.09);border-color:#c5dbe3}
-.folder-art{display:block;width:min(100%,150px);aspect-ratio:1/1;border-radius:18px;background-image:url("./folder-icons.webp");background-repeat:no-repeat;background-size:300% 200%;background-color:#f2ede3;filter:drop-shadow(0 5px 5px rgba(79,54,34,.10));transition:transform .22s}
-.folder-card:hover .folder-art{transform:translateY(-2px) rotate(-1deg)}
-.art-cream{background-position:0 0}.art-tan{background-position:50% 0}.art-espresso{background-position:100% 0}.art-blue{background-position:0 100%}.art-tweed{background-position:50% 100%}.art-suede{background-position:100% 100%}
-.folder-name{font-size:13px;font-weight:750;color:#5a3d2c;margin-top:3px}.folder-caption{font-size:10px;color:#9a8878;margin-top:2px}
-.studio-metrics{margin:15px 0}.studio-metrics .card{padding:15px 17px;border-radius:19px}
-.metric{font-size:26px;color:#684a32;margin-top:4px}.metric-note{font-size:10px;color:#a08e7d;margin-top:1px}
-.dashboard-pair{margin:0 0 18px}.dashboard-pair .panel{min-width:0}
-.calendar-panel{padding:19px;margin-top:3px}.panelhead{margin-bottom:15px}
-.calendar{gap:5px}.weekday{font-size:10px;font-weight:700;color:#9a8979}.date{color:#6e523d}
-.day{min-height:112px;max-height:180px;scrollbar-color:#d6c9b9 #f8f5ef}.event{font-size:10px}
-.rowitem{border-bottom-color:#eee7dd}.statusselect{border-color:#e7dfd3;color:#725943;border-radius:9px}
-.client{background:#fffdf8;border:1px solid #e8dfd3;border-radius:20px;box-shadow:0 7px 18px rgba(78,56,39,.04)}
-.client:hover{border-color:#c5dbe3}.client h3{color:#5a3d2c}
-.progress{background:#eee9e0}.progress span{background:#9dbdca}
-.mobile-calendar{display:none}.mobile-dock,.mobile-more{display:none}
-@media(max-width:980px){
-  .shell{grid-template-columns:1fr}.side{position:relative;height:auto;padding:12px 17px;border:0;border-bottom:1px solid var(--line);background:#f8f5ed}
-  .brand{padding:1px 5px 10px;font-size:22px}.side .nav{display:flex;overflow:auto;gap:4px}.sidefoot{display:none}
-  .main{padding:19px 15px 45px}
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+:root{
+ --bg:#f6f3eb;--paper:#fffefa;--paper-soft:#faf7f0;--ink:#463226;--ink-soft:#705846;
+ --muted:#9a8979;--line:#e9e2d7;--line-strong:#ded4c6;
+ --blue:#e2eef3;--blue-mid:#c5dce6;--blue-deep:#789aa8;
+ --green:#e5ebe0;--sand:#eee2d5;--rose:#eadeda;--shadow:0 12px 32px rgba(67,48,31,.055);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1.55;font-synthesis:none;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:100vh}
+.side{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:27px 15px 19px;background:#faf8f2;border-right:1px solid var(--line);z-index:25}
+.side-brand{display:flex;align-items:center;gap:10px;padding:0 10px 24px}
+.brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#557786;font-family:"DM Serif Display",Georgia,serif;font-size:22px}
+.brand-copy{display:grid;line-height:1.1;gap:4px}
+.brand-copy strong{font-size:18px;font-weight:700;letter-spacing:-.7px;color:#523b2b}
+.brand-copy span{font-size:8px;letter-spacing:2px;color:#a08e7d;font-weight:700}
+.workspace-chip{display:flex;align-items:center;gap:9px;padding:10px 11px;background:#f3efe6;border:1px solid #ece5d9;border-radius:14px;margin:0 3px 22px}
+.workspace-orb,.team-avatars span,.top-team span{display:grid;place-items:center;border-radius:50%;font-weight:700}
+.workspace-orb{width:31px;height:31px;background:#dceaf0;color:#557382;font-size:9px}
+.workspace-chip>span:nth-child(2){display:grid;line-height:1.25;flex:1}
+.workspace-chip b{font-size:11px}.workspace-chip small{font-size:9px;color:var(--muted)}
+.workspace-chevron{font-size:15px;color:#9e8d7b}
+.nav{display:grid;gap:3px}
+.nav-caption{padding:0 12px 7px;color:#a29180;font-weight:700;font-size:8px;letter-spacing:1.6px}
+.nav-caption-spaced{padding-top:18px}
+.nav button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 12px;color:#806c59;font-size:12px;transition:background .18s,color .18s,transform .18s}
+.nav button:hover{background:#f1eee6;color:#4b3728}
+.nav button.active{background:#e5eff2;color:#435f6b;font-weight:700}
+.nav-icon{width:21px;text-align:center;font-size:16px;line-height:1;color:#907b66}
+.nav button.active .nav-icon{color:#5d8291}
+.nav-label{flex:1}
+.side-footer{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px}
+.team-avatars{display:flex;padding-left:2px}
+.team-avatars span{width:25px;height:25px;border:2px solid #faf8f2;margin-left:-3px;font-size:9px}
+.team-avatars span:first-child{background:#eadccf;color:#70513e}
+.team-avatars span:last-child{background:#dceaf0;color:#4f7080}
+.side-footer>div:nth-child(2){display:grid;line-height:1.25;flex:1}
+.side-footer b{font-size:10px}.side-footer small{font-size:9px;color:var(--muted)}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#a6bda1}
+.main{min-width:0;width:100%;max-width:1500px;margin:0 auto;padding:36px clamp(22px,3.8vw,56px) 65px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 25px;padding:0 1px 18px;border-bottom:1px solid var(--line)}
+.top-copy{min-width:0}
+.eyebrow{display:block;color:#a08e7d;font-size:8px;font-weight:700;letter-spacing:1.65px;line-height:1.5}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;color:#4a3425}
+h1{font-size:37px;line-height:1.06;letter-spacing:-.65px;margin:7px 0 5px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.25px;margin:3px 0 0}
+h3{font-size:14px;line-height:1.3;margin:0;font-weight:700;color:#533c2a}
+.sub{font-size:11px;color:#93816f}
+.top-actions{display:flex;align-items:center;gap:13px}
+.top-team{display:flex;padding-left:4px}
+.top-team span{width:29px;height:29px;border:2px solid var(--bg);margin-left:-5px;font-size:9px}
+.top-team span:first-child{background:#eadccf;color:#70513e}.top-team span:last-child{background:#dceaf0;color:#4f7080}
+.primary{border:0;background:#c7dce5;color:#466371;padding:10px 16px;border-radius:99px;font-size:11px;font-weight:700;box-shadow:0 3px 9px rgba(81,116,130,.08);transition:transform .18s,background .18s}
+.primary:hover{background:#b8d2dd;transform:translateY(-1px)}
+.soft{background:#faf7f0;border:1px solid var(--line);color:#765f4b;border-radius:99px;padding:8px 13px;font-size:10px}
+.text-link{border:0;background:transparent;color:#829ba4;font-size:10px;font-weight:700;padding:5px 0}
+.text-link span{font-size:14px;margin-left:4px}
+.soft-note{font-size:9px;color:#9c8976}
+.today-strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:24px;align-items:center;padding:18px 22px;margin:0 0 25px;background:linear-gradient(112deg,#fffefa 0%,#fbf8f1 65%,#eef4f4 100%);border:1px solid #ebe4d9;border-radius:22px}
+.today-note p{font-size:12px;color:#83715f;line-height:1.55;margin:5px 0 0;max-width:420px}
+.today-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.today-stat{padding:10px 12px;border-left:1px solid #e8dfd3}
+.today-stat span{display:block;color:#9b8977;font-size:9px;min-height:26px;line-height:1.35}
+.today-stat b{display:block;color:#684a32;font-family:"DM Serif Display",Georgia,serif;font-size:27px;font-weight:400;line-height:1.1}
+.folders-section{margin:0 0 24px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 3px 13px}
+.section-heading h2{margin-top:3px}
+.section-aside{font-size:9px;color:#aa9989}
+.folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 18px}
+.folder-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:3px 5px 8px;border:0;background:transparent;border-radius:17px;text-align:center;transition:background .18s,transform .18s}
+.folder-card:hover{background:rgba(255,254,250,.66);transform:translateY(-2px)}
+.folder-art{display:block;width:min(100%,152px);height:105px;background-image:url("./folder-library.webp");background-repeat:no-repeat;background-size:400% 200%;background-color:transparent;filter:drop-shadow(0 6px 6px rgba(68,45,27,.10));transition:transform .2s}
+.folder-card:hover .folder-art{transform:translateY(-2px) rotate(-.6deg)}
+.art-ivory{background-position:0 0}.art-cognac{background-position:33.333% 0}.art-croc{background-position:66.666% 0}.art-powder{background-position:100% 0}
+.art-tweed{background-position:0 100%}.art-cocoa{background-position:33.333% 100%}.art-quilt{background-position:66.666% 100%}.art-stitch{background-position:100% 100%}
+.folder-name{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin-top:1px;padding:5px 12px;background:rgba(255,254,250,.86);border:1px solid #eee8df;border-radius:99px;color:#614a36;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(65,46,31,.035);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-board{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:13px;margin:0 0 14px}
+.panel,.card{background:var(--paper);border:1px solid #e9e2d7;border-radius:21px;box-shadow:var(--shadow);padding:17px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.panelhead h2{font-size:19px}
+.home-list-panel{min-width:0;min-height:188px}
+.rowitem{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid #f0ebe3;min-width:0}
+.rowitem:last-child{border-bottom:0}
+.rowitem .grow{flex:1;min-width:0}
+.rowitem b{font-size:11px;font-weight:650;color:#5a4230}
+.rowitem small{display:block;margin-top:3px;color:#9a8979;font-size:9px;line-height:1.4}
+.rowitem .actions{display:flex;gap:5px;flex-wrap:wrap}
+.check{accent-color:#88aebd;margin-top:3px}
+.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;background:#e6ebe2;color:#66745e;font-size:8px;font-weight:700;white-space:nowrap}
+.badge.blue{background:#e4eff3;color:#577785}.badge.peach{background:#f0e2d6;color:#8b6a51}.badge.lav{background:#eae5dd;color:#7a6c5a}
+.empty{padding:18px 8px;text-align:center;color:#a59686;font-size:10px}
+.pulse-panel{margin-bottom:14px;padding:15px 18px}
+.pulse-panel .panelhead{margin-bottom:8px}
+.metricline{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8f7a66;font-size:10px;margin:4px 0}
+.metricline b{color:#604631;font-size:13px}
+.progress{height:5px;background:#f0ece4;border-radius:99px;overflow:hidden;margin:6px 0 8px}
+.progress span{display:block;height:100%;border-radius:99px;background:#a9c5cf}
+.calendar-panel{padding:18px;margin-top:0}
+.caltools{display:flex;align-items:center;gap:7px}
+.caltools button{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:#faf7f0;color:#715943;font-size:16px;line-height:1}
+.month{min-width:125px;text-align:center;font-size:11px;font-weight:700;color:#6b5039}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:#a08e7d;font-size:8px;font-weight:700;letter-spacing:.3px;padding:6px 0}
+.day{min-width:0;min-height:91px;max-height:150px;overflow:auto;padding:6px 5px;background:#faf8f3;border:1px solid #f0eae1;border-radius:10px;scrollbar-width:thin}
+.day.today{background:#f0f6f7;border-color:#c5dce5}.day.muted{opacity:.42}
+.date{position:sticky;top:-6px;background:inherit;padding:1px 0 3px;color:#745b44;font-size:9px;font-weight:700;z-index:1}
+.event{display:block;width:100%;margin:2px 0;padding:3px 5px;border:0;border-radius:6px;background:#e2edf1;color:#536b74;font-size:8px;line-height:1.3;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.event.post,.event.carousel{background:#f0e2d6;color:#7c5c44}.event.story{background:#e7ece2;color:#64725e}.event.film{background:#e8e4de;color:#71604f}
+.event.published{opacity:.58;text-decoration:line-through}.event.inprogress{background:#f3e8d7;color:#8b6c4a}.event.ready{background:#e2eee3;color:#5d765e}
+.calendar-footer{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.mobile-calendar{display:none}
+.clientgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.client{background:#fffefa;border:1px solid #ebe4d9;border-radius:17px;padding:14px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 5px 16px rgba(67,48,31,.035)}
+.client:hover{transform:translateY(-2px);border-color:#cbdde3;box-shadow:var(--shadow)}
+.client h3{margin-top:6px;font-size:13px}.client p{color:#998775;font-size:10px;margin:7px 0 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9ebdc8;margin-right:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.field{background:#fffefa;border:1px solid #e8e1d6;border-radius:11px;padding:9px 11px;min-width:0;color:#5b4431;font-size:10px}
+.toolbar .field{min-width:145px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #eee8df;white-space:nowrap}
+th{font-size:8px;letter-spacing:1px;color:#9e8c7c;text-transform:uppercase}
+.statusselect{padding:5px 8px;border:1px solid #e8e1d6;border-radius:9px;background:#fffefa;color:#745c47;font-size:9px}
+.metriclabel{font-size:9px;color:#998775}.metric{font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:#654832;line-height:1.1;margin-top:5px}
+.note{font-size:10px;color:#9a8979;line-height:1.5}.metricline .note{font-size:9px}
+.clientdetail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clientdetail .panel{box-shadow:none}
+.hidden{display:none!important}
+dialog{border:1px solid #e9e2d7;border-radius:22px;padding:0;width:min(560px,calc(100% - 24px));max-height:88vh;background:#fffefa;color:var(--ink);box-shadow:0 22px 80px rgba(40,26,15,.24)}
+dialog::backdrop{background:rgba(58,43,30,.38);backdrop-filter:blur(4px)}
+.modalinner{padding:22px;max-height:88vh;overflow:auto}
+.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.modalfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modalfields label{display:grid;gap:5px;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#9b8978}
+.modalfields label.full{grid-column:1/-1}
+.modalfields input,.modalfields select,.modalfields textarea{width:100%;font-size:12px}
+.modalfields textarea{min-height:75px;resize:vertical}
+.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.tiny{font-size:8px;color:#a18f7e}
+.section{display:none;animation:sectionIn .22s ease}.section.active{display:block}
+@keyframes sectionIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.mobile-dock,.mobile-more{display:none}
+@media(max-width:1050px){
+ .shell{grid-template-columns:1fr}
+ .side{position:relative;height:auto;padding:12px 18px;border:0;border-bottom:1px solid var(--line)}
+ .workspace-chip,.side-footer{display:none}
+ .side-brand{padding:0 4px 10px}
+ .nav{display:flex;overflow:auto;gap:4px}
+ .nav-caption{display:none}
+ .nav button{white-space:nowrap;width:auto;padding:8px 12px}
+ .main{padding:22px 20px 50px}
 }
 @media(max-width:680px){
-  body{font-size:13px}.shell{display:block;min-height:100vh}
-  .side{position:static;height:auto;padding:12px 16px 9px;border-bottom:1px solid #e8dfd3}
-  .brand{padding:0 2px;font-size:21px}.side .nav{display:none}
-  .main{padding:14px 13px calc(105px + env(safe-area-inset-bottom));max-width:none}
-  .top{position:sticky;top:0;z-index:20;margin:-14px -13px 15px;padding:13px 14px 11px;background:rgba(244,240,231,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,223,211,.85)}
-  .top .eyebrow{font-size:8px}.top h1{font-size:22px;margin:2px 0}.top .sub{font-size:11px}
-  #quickAdd{font-size:11px;padding:9px 11px;white-space:nowrap}
-  .welcome-panel{display:block;padding:18px 17px 15px;border-radius:22px;margin-bottom:17px}
-  .welcome-copy h2{font-size:28px;max-width:300px}.welcome-copy p{font-size:12px;line-height:1.5}
-  .welcome-aside{margin-top:16px;gap:7px}.mini-summary{padding:9px;border-radius:13px}
-  .mini-summary span{font-size:9px;min-height:24px}.mini-summary b{font-size:21px}
-  .folders-section{margin-bottom:18px}.folders-heading{margin-bottom:9px}.folders-heading h2{font-size:18px}.folders-heading .note{font-size:10px}
-  .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .folder-card{padding:7px 7px 10px;border-radius:17px}.folder-art{width:100%;max-width:148px;border-radius:13px}
-  .folder-name{font-size:12px}.folder-caption{font-size:9px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-  .studio-metrics .card{padding:11px 12px;border-radius:16px}.metriclabel{font-size:9px}.metric{font-size:22px}.metric-note{font-size:9px}
-  .grid2{grid-template-columns:1fr;gap:9px}.dashboard-pair{margin-bottom:12px}
-  .panel,.calendar-panel{padding:14px;border-radius:19px}.panelhead h2{font-size:16px}.calendar-panel{margin-top:0}
-  .calendar-panel .toolbar{display:grid;grid-template-columns:1fr 1fr}.calendar-panel .toolbar button{font-size:11px;padding:9px 7px}
-  .calendar{display:none!important}.mobile-calendar{display:block}
-  .mobile-week-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;color:#987f69;font-size:10px}.week-shift{border:1px solid #e8dfd3;background:#faf7f0;color:#6b5039;border-radius:9px;padding:3px 9px;font-size:16px;line-height:1}
-  .mobile-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
-  .mobile-date{border:1px solid #ebe3d8;background:#faf7f0;border-radius:13px;padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#7a624e}
-  .mobile-date b{font-size:13px}.mobile-date span{font-size:8px;color:#9d8875}
-  .mobile-date.selected{background:#dcebf1;border-color:#afcbd7;color:#4a6570}
-  .mobile-date.has-items:after{content:"";width:4px;height:4px;border-radius:50%;background:#83aebb;margin-top:1px}
-  .mobile-agenda{border-top:1px solid #eee6dc;padding-top:9px}.mobile-agenda-title{font-size:12px;font-weight:750;color:#694b35;margin-bottom:6px}
-  .mobile-agenda .rowitem{padding:8px 0;gap:7px}.mobile-agenda .rowitem small{font-size:9px}.mobile-agenda .badge{font-size:8px}
-  .mobile-agenda .empty{padding:14px 7px;font-size:11px}
-  .toolbar{gap:6px}.toolbar .field{min-width:0;width:100%;font-size:11px;padding:9px}
-  .clientgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.client{padding:12px;border-radius:16px}.client p{font-size:10px}
-  .rowitem{gap:7px}.rowitem .soft{font-size:10px;padding:6px 8px}.statusselect{font-size:9px;padding:5px}
-  .mobile-dock{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:fixed;z-index:50;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;padding:8px 7px;background:rgba(255,253,248,.94);backdrop-filter:blur(18px);border:1px solid rgba(218,207,192,.95);border-radius:22px;box-shadow:0 9px 32px rgba(65,46,31,.18)}
-  .mobile-dock button{background:transparent;border:0;color:#8b7662;padding:6px 2px 5px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px}
-  .mobile-dock button .dock-icon{font-size:19px;line-height:1}
-  .mobile-dock button.active{background:#e3eff3;color:#4e6d79;font-weight:750}
-  .mobile-more{display:none;position:fixed;z-index:49;bottom:calc(77px + env(safe-area-inset-bottom));right:12px;width:min(230px,calc(100vw - 24px));padding:9px;background:rgba(255,253,248,.98);border:1px solid #e6ddd1;border-radius:18px;box-shadow:0 10px 30px rgba(65,46,31,.16)}
-  .mobile-more.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  .mobile-more button{border:0;background:#f7f3eb;border-radius:11px;padding:10px 8px;text-align:left;color:#725943;font-size:11px}
-  dialog{width:calc(100% - 18px);max-height:84vh;border-radius:20px}.modalinner{padding:17px}
-  .modalfields{grid-template-columns:1fr}.modalfields label.full{grid-column:auto}
+ body{font-size:12px}.shell{display:block;min-height:100vh}
+ .side{height:auto;position:static;padding:11px 15px 8px;background:rgba(250,248,242,.96);border-bottom:1px solid var(--line)}
+ .side-brand{padding:0 2px}
+ .brand-mark{width:32px;height:32px;border-radius:10px;font-size:19px}
+ .brand-copy strong{font-size:17px}
+ .side .nav,.workspace-chip,.side-footer{display:none}
+ .main{padding:0 13px calc(96px + env(safe-area-inset-bottom));max-width:none}
+ .top{position:sticky;top:0;z-index:20;margin:0 -13px 13px;padding:13px 14px 12px;background:rgba(246,243,235,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(233,226,215,.9)}
+ .eyebrow{font-size:7px;letter-spacing:1.3px}
+ h1{font-size:29px;margin:5px 0 3px}.sub{font-size:10px}
+ .top-actions{gap:7px}.top-team{display:none}
+ .primary{padding:9px 13px;font-size:10px}
+ .today-strip{display:block;padding:13px 14px 12px;margin-bottom:17px;border-radius:17px}
+ .today-note p{font-size:10px;margin-top:3px}
+ .today-stats{margin-top:12px;gap:3px}
+ .today-stat{padding:7px 8px}.today-stat span{font-size:8px;min-height:23px}
+ .today-stat b{font-size:22px}
+ .section-heading{align-items:end;margin:0 2px 8px}.section-heading h2{font-size:18px}.section-aside{font-size:8px}
+ .folder-grid{display:flex;overflow-x:auto;gap:9px;padding:3px 1px 9px;margin:0 -2px 9px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .folder-grid::-webkit-scrollbar{display:none}
+ .folder-card{flex:0 0 112px;width:112px;padding:3px 3px 8px;scroll-snap-align:start}
+ .folder-art{width:108px;height:82px}.folder-name{font-size:9px;padding:5px 9px;margin-top:0}
+ .folders-section{margin-bottom:14px}
+ .home-board{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:9px}
+ .panel,.card{padding:13px;border-radius:17px}
+ .panelhead{margin-bottom:8px}.panelhead h2{font-size:17px}
+ .home-list-panel{min-height:0}
+ .rowitem{gap:7px;padding:8px 0}.rowitem b{font-size:10px}.rowitem small{font-size:8px}
+ .rowitem .soft{font-size:8px;padding:5px 7px}
+ .badge{font-size:7px;padding:4px 7px}
+ .pulse-panel{padding:12px 14px;margin-bottom:10px}
+ .calendar-panel{padding:13px;border-radius:17px}
+ .calendar{display:none!important}.mobile-calendar{display:block}
+ .mobile-week-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:#987f69;font-size:9px}
+ .week-shift{border:1px solid var(--line);background:#faf7f0;color:#6b5039;border-radius:9px;padding:3px 9px;font-size:15px;line-height:1}
+ .mobile-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px}
+ .mobile-date{border:1px solid #ebe4d9;background:#faf8f2;border-radius:10px;padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#7a624e}
+ .mobile-date b{font-size:12px}.mobile-date span{font-size:7px;color:#9d8875}
+ .mobile-date.selected{background:#dfedf2;border-color:#b8d2dc;color:#4b6672}
+ .mobile-date.has-items:after{content:"";width:4px;height:4px;border-radius:50%;background:#83aebb;margin-top:1px}
+ .mobile-agenda{border-top:1px solid #eee7de;padding-top:8px}
+ .mobile-agenda-title{font-size:10px;font-weight:700;color:#694b35;margin-bottom:5px}
+ .mobile-agenda .rowitem{padding:7px 0}.mobile-agenda .rowitem small{font-size:8px}
+ .calendar-footer{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+ .calendar-footer button{font-size:8px;padding:8px 5px}.calendar-footer button:first-child{grid-column:1/-1}
+ .clientgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .client{padding:10px;border-radius:14px}.client h3{font-size:11px}.client p{font-size:8px}
+ .toolbar{gap:6px}.toolbar .field{min-width:0;width:100%;font-size:9px;padding:8px}
+ .statusselect{font-size:8px;padding:4px 6px}.clientdetail{grid-template-columns:1fr}
+ .modalfields{grid-template-columns:1fr}.modalfields label.full{grid-column:auto}
+ .modalinner{padding:16px}
+ dialog{width:calc(100% - 16px);max-height:85vh;border-radius:18px}
+ .mobile-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;position:fixed;z-index:50;bottom:calc(7px + env(safe-area-inset-bottom));left:9px;right:9px;padding:7px;background:rgba(255,254,250,.95);backdrop-filter:blur(18px);border:1px solid #e1d8cb;border-radius:20px;box-shadow:0 8px 28px rgba(58,43,30,.15)}
+ .mobile-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;border-radius:12px;color:#8b7662;padding:5px 1px 4px;font-size:8px}
+ .mobile-dock button .dock-icon{font-size:17px;line-height:1}
+ .mobile-dock button.active{background:#e4eff3;color:#4e6d79;font-weight:700}
+ .mobile-more{display:none;position:fixed;z-index:49;bottom:calc(76px + env(safe-area-inset-bottom));right:11px;width:min(225px,calc(100vw - 22px));padding:8px;background:rgba(255,254,250,.98);border:1px solid #e6ddd1;border-radius:16px;box-shadow:0 10px 30px rgba(65,46,31,.16)}
+ .mobile-more.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .mobile-more button{border:0;background:#f7f3eb;border-radius:10px;padding:9px 8px;text-align:left;color:#725943;font-size:9px}
 }
-@media(min-width:681px) and (max-width:980px){.folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.folder-art{width:100%;max-width:130px}}
-
+@media(min-width:681px) and (max-width:1050px){.folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.folder-art{width:min(100%,135px)}}
 </style>
-
 </head>
 <body>
 <div class="shell">
 <aside class="side">
-<div class="brand">ciel studio<small>THE STUDIO HQ</small></div>
-<nav class="nav" id="nav">
-<button class="active" data-page="hq"><span class="ico">▦</span> Studio HQ</button>
-<button data-page="calendar"><span class="ico">▣</span> Calendar</button>
-<button data-page="clients"><span class="ico">▤</span> Clients</button>
-<button data-page="content"><span class="ico">▧</span> Content bank</button>
-<button data-page="filming"><span class="ico">◉</span> Filming</button>
-<button data-page="tasks"><span class="ico">☑</span> Tasks & ideas</button>
-<button data-page="finance"><span class="ico">€</span> Finance</button>
-<button data-page="team"><span class="ico">♡</span> Team space</button>
-<button data-page="reports"><span class="ico">⌁</span> Reports</button>
-<button data-page="settings"><span class="ico">⚙</span> Settings</button>
+  <div class="side-brand">
+    <div class="brand-mark">c.</div>
+    <div class="brand-copy"><strong>ciel studio</strong><span>STUDIO HQ</span></div>
+  </div>
+  <div class="workspace-chip"><span class="workspace-orb">CS</span><span><b>Ciel Studio</b><small>Team workspace</small></span><span class="workspace-chevron">⌄</span></div>
+  <nav class="nav" id="nav" aria-label="Studio navigation">
+  <div class="nav-caption">YOUR WORKSPACE</div>
+  <button class="active" data-page="hq"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
+  <button data-page="calendar"><span class="nav-icon">▦</span><span class="nav-label">Planner</span></button>
+  <button data-page="clients"><span class="nav-icon">▤</span><span class="nav-label">Clients</span></button>
+  <div class="nav-caption nav-caption-spaced">MAKE & MANAGE</div>
+  <button data-page="content"><span class="nav-icon">✳</span><span class="nav-label">Content bank</span></button>
+  <button data-page="filming"><span class="nav-icon">◉</span><span class="nav-label">Filming</span></button>
+  <button data-page="tasks"><span class="nav-icon">☷</span><span class="nav-label">Tasks & ideas</span></button>
+  <button data-page="finance"><span class="nav-icon">€</span><span class="nav-label">Finance</span></button>
+  <div class="nav-caption nav-caption-spaced">THE STUDIO</div>
+  <button data-page="team"><span class="nav-icon">♡</span><span class="nav-label">Team space</span></button>
+  <button data-page="reports"><span class="nav-icon">⌁</span><span class="nav-label">Insights</span></button>
+  <button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
 </nav>
-<div class="sidefoot">Made with care in Annecy · Ciel Studio</div>
+  <div class="side-footer">
+    <div class="team-avatars"><span>N</span><span>R</span></div>
+    <div><b>Noeline & Roman</b><small>Studio team</small></div>
+    <span class="online-dot"></span>
+  </div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow" id="todayline">YOUR CREATIVE WORKSPACE</div><h1 id="pagetitle">The studio calendar.</h1><div class="sub" id="pagesub">All your clients, all in one place.</div></div><button class="primary" id="quickAdd">＋ Add content</button></header>
+<header class="top">
+  <div class="top-copy">
+    <div class="eyebrow" id="todayline">YOUR CREATIVE WORKSPACE</div>
+    <h1 id="pagetitle">Good morning, Ciel Studio.</h1>
+    <div class="sub" id="pagesub">All the moving pieces, neatly filed.</div>
+  </div>
+  <div class="top-actions">
+    <div class="top-team" aria-label="Studio team"><span>N</span><span>R</span></div>
+    <button class="primary" id="quickAdd">＋ Add content</button>
+  </div>
+</header>
 
 <section class="section active" id="hq">
-<div class="welcome-panel">
-  <div class="welcome-copy">
-    <div class="eyebrow">YOUR CREATIVE WORKSPACE · ANNECY</div>
-    <h2>Good things, neatly filed.</h2>
-    <p>One calm place for the people, plans and little details that keep Ciel Studio moving.</p>
+  <div class="today-strip">
+    <div class="today-note">
+      <span class="eyebrow">A CALM PLACE TO GET THINGS DONE</span>
+      <p>Your clients, content and studio plans — all filed in one place.</p>
+    </div>
+    <div class="today-stats">
+      <div class="today-stat"><span>Content planned</span><b id="metricContent">0</b></div>
+      <div class="today-stat"><span>To do</span><b id="metricTasks">0</b></div>
+      <div class="today-stat"><span>Upcoming shoots</span><b id="metricFilms">0</b></div>
+    </div>
   </div>
-  <div class="welcome-aside">
-    <div class="mini-summary"><span>Content planned</span><b id="metricContent">0</b></div>
-    <div class="mini-summary"><span>To do</span><b id="metricTasks">0</b></div>
-    <div class="mini-summary"><span>Upcoming shoots</span><b id="metricFilms">0</b></div>
+
+  <section class="folders-section">
+    <div class="section-heading">
+      <div><div class="eyebrow">OPEN A FOLDER</div><h2>Your studio, neatly filed.</h2></div>
+      <span class="section-aside">Eight little spaces for the work</span>
+    </div>
+    <div class="folder-grid">
+      <button class="folder-card" data-page="tasks"><span class="folder-art art-ivory"></span><span class="folder-name">Today</span></button>
+      <button class="folder-card" data-page="calendar"><span class="folder-art art-cognac"></span><span class="folder-name">Week & planner</span></button>
+      <button class="folder-card" data-page="clients"><span class="folder-art art-croc"></span><span class="folder-name">Clients</span></button>
+      <button class="folder-card" data-page="content"><span class="folder-art art-powder"></span><span class="folder-name">Content bank</span></button>
+      <button class="folder-card" data-page="filming"><span class="folder-art art-tweed"></span><span class="folder-name">Filming</span></button>
+      <button class="folder-card" data-page="finance"><span class="folder-art art-cocoa"></span><span class="folder-name">Money</span></button>
+      <button class="folder-card" data-page="tasks"><span class="folder-art art-quilt"></span><span class="folder-name">Ideas & notes</span></button>
+      <button class="folder-card" data-page="team"><span class="folder-art art-stitch"></span><span class="folder-name">Team space</span></button>
+    </div>
+  </section>
+
+  <div class="home-board">
+    <div class="panel home-list-panel">
+      <div class="panelhead">
+        <div><div class="eyebrow">THE LITTLE THINGS FIRST</div><h2>Today’s priorities</h2></div>
+        <button class="text-link" data-goto="tasks">See all <span>→</span></button>
+      </div>
+      <div id="taskPreview"></div>
+    </div>
+    <div class="panel home-list-panel">
+      <div class="panelhead">
+        <div><div class="eyebrow">WHAT’S ON THE STUDIO DIARY</div><h2>Today’s schedule</h2></div>
+        <button class="text-link" data-goto="calendar">Planner <span>→</span></button>
+      </div>
+      <div id="homeSchedule"></div>
+    </div>
   </div>
-</div>
-<div class="folders-section">
-  <div class="folders-heading"><div><div class="eyebrow">THE STUDIO, IN ORDER</div><h2>Your folders</h2></div><span class="note">Pick one to open</span></div>
-  <div class="folder-grid">
-    <button class="folder-card" data-page="calendar"><span class="folder-art art-cream"></span><span class="folder-name">Today</span><span class="folder-caption">Your daily plan</span></button>
-    <button class="folder-card" data-page="calendar"><span class="folder-art art-tan"></span><span class="folder-name">Planner</span><span class="folder-caption">Calendar & schedule</span></button>
-    <button class="folder-card" data-page="clients"><span class="folder-art art-espresso"></span><span class="folder-name">Clients</span><span class="folder-caption">12 studio partners</span></button>
-    <button class="folder-card" data-page="content"><span class="folder-art art-blue"></span><span class="folder-name">Content</span><span class="folder-caption">Reels, posts & Stories</span></button>
-    <button class="folder-card" data-page="filming"><span class="folder-art art-tweed"></span><span class="folder-name">Filming</span><span class="folder-caption">Shoot days & visits</span></button>
-    <button class="folder-card" data-page="finance"><span class="folder-art art-suede"></span><span class="folder-name">Money</span><span class="folder-caption">Invoices & follow-ups</span></button>
-    <button class="folder-card" data-page="tasks"><span class="folder-art art-cream"></span><span class="folder-name">Ideas & notes</span><span class="folder-caption">Keep the good ideas</span></button>
-    <button class="folder-card" data-page="team"><span class="folder-art art-blue"></span><span class="folder-name">Team space</span><span class="folder-caption">Noeline & Roman</span></button>
+
+  <div class="panel pulse-panel">
+    <div class="panelhead"><div><div class="eyebrow">A LITTLE MONTHLY OVERVIEW</div><h2>Studio pulse</h2></div><span class="soft-note">At a glance</span></div>
+    <div id="pulse"></div>
   </div>
-</div>
-<div class="cards studio-metrics">
-  <div class="card"><div class="metriclabel">Active clients</div><div class="metric" id="metricClients">12</div><div class="metric-note">People we create with</div></div>
-  <div class="card"><div class="metriclabel">Content planned</div><div class="metric" id="metricContentMirror">0</div><div class="metric-note">Across all clients</div></div>
-  <div class="card"><div class="metriclabel">Tasks outstanding</div><div class="metric" id="metricTasksMirror">0</div><div class="metric-note">Little things to finish</div></div>
-  <div class="card"><div class="metriclabel">Upcoming shoots</div><div class="metric" id="metricFilmsMirror">0</div><div class="metric-note">Visits in the diary</div></div>
-</div>
-<div class="grid2 dashboard-pair">
-  <div class="panel"><div class="panelhead"><div><div class="eyebrow">A FEW PRIORITIES</div><h2>To do</h2></div><button class="soft" data-goto="tasks">See all</button></div><div id="taskPreview"></div></div>
-  <div class="panel"><div class="panelhead"><div><div class="eyebrow">THE STUDIO TODAY</div><h2>Studio pulse</h2></div><span class="badge blue">A little overview</span></div><div id="pulse"></div></div>
-</div>
-<div class="panel calendar-panel">
-  <div class="panelhead"><div><div class="eyebrow">ALL CLIENTS, ONE VIEW</div><h2>Studio calendar</h2></div><div class="caltools"><button id="prev">‹</button><span class="month" id="monthLabel"></span><button id="next">›</button></div></div>
-  <div class="calendar" id="calendarGrid"></div>
-  <div class="mobile-calendar" id="mobileCalHome"></div>
-  <div class="toolbar"><button class="soft" data-goto="calendar">Open planner</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Filming visit</button></div>
-</div>
+
+  <div class="panel calendar-panel home-calendar">
+    <div class="panelhead">
+      <div><div class="eyebrow">ALL CLIENTS, ONE VIEW</div><h2>Studio calendar</h2></div>
+      <div class="caltools"><button id="prev" aria-label="Previous month">‹</button><span class="month" id="monthLabel"></span><button id="next" aria-label="Next month">›</button></div>
+    </div>
+    <div class="calendar" id="calendarGrid"></div>
+    <div class="mobile-calendar" id="mobileCalHome"></div>
+    <div class="calendar-footer"><button class="soft" data-goto="calendar">Open full planner</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Filming visit</button></div>
+  </div>
 </section>
 
 <section class="section" id="calendar"><div class="panel calendar-panel">
@@ -261,7 +416,7 @@ const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric"
 const money=n=>"€"+Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const monthKey=()=>iso(viewDate).slice(0,7);
 const byDate=(a,b)=>(a.date||"").localeCompare(b.date||"")||(a.time||"").localeCompare(b.time||"");
-function go(page){currentPage=page;closeMobileMore();document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["The studio, neatly filed.","Everything happening at the studio, in one place."],calendar:["The content calendar.","A clear view of every client and every post."],clients:["Your people.","A little home for every client."],content:["The content bank.","Plan it, make it, publish it."],filming:["Out in the field.","Your upcoming shoots and filming visits."],tasks:["Things to get done.","Keep the little moving pieces together."],finance:["Money matters.","Invoices and follow-ups."],team:["The studio team.","A little check-in for Noeline and Roman."],reports:["Studio insights.","A quick look at the work moving through the studio."],settings:["Workspace settings.","Backups, installation and account setup."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content";updateMobileDock(); }
+function go(page){currentPage=page;closeMobileMore();document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["Good morning, Ciel Studio.","All the moving pieces, neatly filed."],calendar:["The planner.","A clear view of every client and every post."],clients:["Your people.","A little home for every client."],content:["The content library.","Plan it, make it, publish it."],filming:["Out in the field.","Your upcoming shoots and filming visits."],tasks:["Today, and what’s next.","Keep the little moving pieces together."],finance:["Money matters.","Invoices and follow-ups."],team:["The studio team.","A little check-in for Noeline and Roman."],reports:["Studio insights.","A considered look at the work moving through the studio."],settings:["Workspace settings.","Backups, installation and account setup."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content";updateMobileDock(); }
 $("nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
 function setSelect(id,items,first){let el=$(id);if(!el)return;let val=el.value;el.innerHTML='<option value="">'+first+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");el.value=val;}
@@ -288,8 +443,18 @@ function renderMobileCalendar(target,filter){
 function taskRow(t){return '<div class="rowitem"><input type="checkbox" class="check" data-complete-task="'+esc(t.id)+'" '+(t.done?'checked':'')+'><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc(t.client||"Studio task")+' · '+esc(t.owner||"Unassigned")+' · '+(t.due?fmt(t.due):"No due date")+' · '+esc(t.priority||"Normal")+'</small></div><button class="soft" data-edit-task="'+esc(t.id)+'">Edit</button></div>';}
 function eventRow(e){return '<div class="rowitem"><span class="badge '+(e.status==="Published"?"":e.status==="Ready"?"":"blue")+'">'+esc(e.type)+'</span><div class="grow"><b>'+esc(e.title)+'</b><small>'+esc(e.client)+' · '+fmt(e.date)+(e.time?" · "+esc(e.time):"")+' · '+esc(e.owner||"Unassigned")+'</small></div><select class="statusselect" data-status-event="'+esc(e.id)+'"><option '+(e.status==="Planned"?"selected":"")+'>Planned</option><option '+(e.status==="In progress"?"selected":"")+'>In progress</option><option '+(e.status==="Ready"?"selected":"")+'>Ready</option><option '+(e.status==="Published"?"selected":"")+'>Published</option></select><button class="soft" data-edit-event="'+esc(e.id)+'">Edit</button></div>';}
 function render(){const filter={client:$("calendarClient")?.value||"",status:$("calendarStatus")?.value||""};calendar("calendarGrid","monthLabel",{});calendar("calendarGrid2","monthLabel2",filter);renderMobileCalendar("mobileCalHome",{});renderMobileCalendar("mobileCalPlanner",filter);
-$("metricClients").textContent=CLIENTS.length;$("metricContent").textContent=db.events.length;$("metricTasks").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilms").textContent=db.films.filter(f=>f.date>=today()).length;$("metricContentMirror").textContent=db.events.length;$("metricTasksMirror").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilmsMirror").textContent=db.films.filter(f=>f.date>=today()).length;
+$("metricContent").textContent=db.events.length;$("metricTasks").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilms").textContent=db.films.filter(f=>f.date>=today()).length;
 $("taskPreview").innerHTML=db.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,5).map(taskRow).join("")||'<div class="empty">Nothing urgent. Enjoy the breathing room.</div>';
+
+$("homeSchedule").innerHTML=(()=>{
+  const items=[
+    ...db.events.filter(e=>e.date===today()).map(e=>({kind:"content",time:e.time||"",title:e.title,client:e.client,status:e.status,id:e.id,type:e.type})),
+    ...db.films.filter(f=>f.date===today()).map(f=>({kind:"film",time:f.time||"",title:"Filming visit",client:f.client,status:f.location||"Shoot day",id:f.id,type:"FILM"}))
+  ].sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+  if(!items.length)return '<div class="empty">A little breathing room today. Add a post or a filming visit when you’re ready.</div>';
+  return items.map(x=>'<div class="rowitem"><span class="badge '+(x.kind==="film"?"lav":"blue")+'">'+esc(x.type)+'</span><div class="grow"><b>'+esc(x.title)+'</b><small>'+esc(x.client)+(x.time?" · "+esc(x.time):"")+' · '+esc(x.status)+'</small></div><button class="soft" '+(x.kind==="film"?'data-edit-film="'+esc(x.id)+'"':'data-edit-event="'+esc(x.id)+'"')+'>Open</button></div>').join("");
+})();
+
 const thisMonth=db.events.filter(e=>(e.date||"").startsWith(monthKey()));$("pulse").innerHTML='<div class="metricline"><span class="note">Planned this month</span><b>'+thisMonth.length+'</b></div><div class="progress"><span style="width:'+Math.min(100,thisMonth.length*4)+'%"></span></div><div class="metricline" style="margin-top:13px"><span class="note">Published</span><b>'+thisMonth.filter(e=>e.status==="Published").length+'</b></div><div class="metricline" style="margin-top:7px"><span class="note">Tasks completed</span><b>'+db.tasks.filter(t=>t.done).length+' / '+db.tasks.length+'</b></div>';
 const term=($("clientSearch")?.value||"").toLowerCase();$("clientGrid").innerHTML=CLIENTS.filter(c=>c.toLowerCase().includes(term)).map(c=>'<div class="client" data-client="'+esc(c)+'"><span class="dot"></span><span class="eyebrow">CLIENT PROFILE</span><h3 style="margin-top:5px">'+esc(c)+'</h3><p>'+db.events.filter(e=>e.client===c).length+' content pieces · '+db.films.filter(f=>f.client===c).length+' filming visits</p><p><span class="badge blue">Open profile →</span></p></div>').join("");
 const search=($("contentSearch")?.value||"").toLowerCase(),cc=$("contentClient")?.value||"",ct=$("contentType")?.value||"",cs=$("contentStatus")?.value||"";const events=db.events.filter(e=>(!search||(e.title+" "+e.client+" "+(e.notes||"")).toLowerCase().includes(search))&&(!cc||e.client===cc)&&(!ct||e.type===ct)&&(!cs||e.status===cs)).sort((a,b)=>byDate(a,b));$("contentList").innerHTML=events.map(eventRow).join("")||'<div class="empty">No content matches those filters. Add the first piece.</div>';
@@ -375,9 +540,12 @@ if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serv
 </script>
 
 <div class="mobile-more" id="mobileMore">
-<button data-page="content">▧ &nbsp; Content bank</button><button data-page="filming">◉ &nbsp; Filming</button>
-<button data-page="finance">€ &nbsp; Finance</button><button data-page="team">♡ &nbsp; Team space</button>
-<button data-page="reports">⌁ &nbsp; Reports</button><button data-page="settings">⚙ &nbsp; Settings</button>
+  <button data-page="content">✳ &nbsp; Content bank</button>
+  <button data-page="filming">◉ &nbsp; Filming</button>
+  <button data-page="finance">€ &nbsp; Finance</button>
+  <button data-page="team">♡ &nbsp; Team space</button>
+  <button data-page="reports">⌁ &nbsp; Insights</button>
+  <button data-page="settings">⚙ &nbsp; Settings</button>
 </div>
 <nav class="mobile-dock" id="mobileDock" aria-label="Main navigation">
 <button data-page="hq" class="active"><span class="dock-icon">⌂</span><span>Home</span></button>
