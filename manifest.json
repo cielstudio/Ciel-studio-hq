@@ -1,0 +1,13 @@
+{
+  "name": "Ciel Studio HQ",
+  "short_name": "Ciel HQ",
+  "description": "Your agency, in one place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eee5",
+  "theme_color": "#f3eee5",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
