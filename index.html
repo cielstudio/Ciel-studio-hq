@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(58,43,30,.32);backdrop-filter:blur(4px)}
   </section>
 </section>
 <section class="section" id="calendar"><div class="panel calendar-panel">
-<div class="panelhead"><div><div class="eyebrow">ALL CLIENTS TOGETHER</div><h2>Content calendar</h2></div><div class="caltools"><button id="prev2">‹</button><span class="month" id="monthLabel2"></span><button id="next2">›</button></div></div>
+<div class="panelhead"><div><div class="eyebrow">All clients together</div><h2>Content calendar</h2></div><div class="caltools"><button id="prev2">‹</button><span class="month" id="monthLabel2"></span><button id="next2">›</button></div></div>
 <div class="toolbar"><select class="field" id="calendarClient"><option value="">All clients</option></select><select class="field" id="calendarStatus"><option value="">All statuses</option><option>Planned</option><option>In progress</option><option>Ready</option><option>Published</option></select></div>
 <div class="calendar" id="calendarGrid2"></div><div class="mobile-calendar" id="mobileCalPlanner"></div>
 <div class="tiny" style="margin-top:10px">Every item stays visible in its day. On mobile, choose a date to see its agenda.</div></div>
@@ -232,24 +232,24 @@ dialog::backdrop{background:rgba(58,43,30,.32);backdrop-filter:blur(4px)}
 </section>
 
 <section class="section" id="content">
-<div class="panel"><div class="panelhead"><div><div class="eyebrow">REELS · POSTS · STORIES</div><h2>Content bank</h2></div><button class="primary" id="addContent3">＋ Add content</button></div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">Reels, posts and stories</div><h2>Content bank</h2></div><button class="primary" id="addContent3">＋ Add content</button></div>
 <div class="toolbar"><input class="field" id="contentSearch" placeholder="Search content…"><select class="field" id="contentClient"><option value="">All clients</option></select><select class="field" id="contentType"><option value="">All formats</option><option>Reel</option><option>Post</option><option>Carousel</option><option>Story</option></select><select class="field" id="contentStatus"><option value="">All statuses</option><option>Planned</option><option>In progress</option><option>Ready</option><option>Published</option></select></div>
 <div id="contentList"></div></div>
 </section>
 
 <section class="section" id="filming">
-<div class="panel"><div class="panelhead"><div><div class="eyebrow">SHOOT DAYS & VISITS</div><h2>Filming schedule</h2></div><button class="primary" id="addFilm3">＋ Add visit</button></div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">Shoot days and visits</div><h2>Filming schedule</h2></div><button class="primary" id="addFilm3">＋ Add visit</button></div>
 <div class="toolbar"><select class="field" id="filmClient"><option value="">All clients</option></select></div><div id="filmList"></div></div>
 </section>
 
 <section class="section" id="tasks">
-<div class="panel"><div class="panelhead"><div><div class="eyebrow">YOUR DAILY MOVING PIECES</div><h2>Tasks & ideas</h2></div><button class="primary" id="addTask">＋ New task</button></div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">Your daily moving pieces</div><h2>Tasks & ideas</h2></div><button class="primary" id="addTask">＋ New task</button></div>
 <div class="toolbar"><select class="field" id="taskOwner"><option value="">Everyone</option><option>Noeline</option><option>Roman</option></select><select class="field" id="taskFilter"><option value="">All tasks</option><option>Open</option><option>Done</option></select></div><div id="taskList"></div></div>
 </section>
 
 <section class="section" id="finance">
 <div class="cards"><div class="card"><div class="metriclabel">Invoices to follow up</div><div class="metric" id="unpaidCount">0</div></div><div class="card"><div class="metriclabel">Outstanding total</div><div class="metric" id="unpaidTotal">€0</div></div><div class="card"><div class="metriclabel">Paid this tracker</div><div class="metric" id="paidTotal">€0</div></div><div class="card"><div class="metriclabel">Invoices recorded</div><div class="metric" id="invoiceCount">0</div></div></div>
-<div class="panel"><div class="panelhead"><div><div class="eyebrow">INVOICES & FOLLOW-UPS</div><h2>Billing tracker</h2></div><button class="primary" id="addInvoice">＋ Add invoice</button></div><div id="invoiceList"></div></div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">Invoices and follow-ups</div><h2>Billing tracker</h2></div><button class="primary" id="addInvoice">＋ Add invoice</button></div><div id="invoiceList"></div></div>
 </section>
 
 <section class="section" id="team">
@@ -316,7 +316,7 @@ function renderMobileCalendar(target,filter){
   const ev=db.events.filter(e=>e.date===selectedDate&&(!filter.client||e.client===filter.client)&&(!filter.status||e.status===filter.status)).sort(byDate);
   const films=db.films.filter(f=>f.date===selectedDate&&(!filter.client||f.client===filter.client)).sort(byDate);
   let rows=ev.map(e=>'<div class="rowitem"><span class="badge blue">'+esc(e.type)+'</span><div class="grow"><b>'+esc(e.title)+'</b><small>'+esc(e.client)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.status)+'</small></div><button class="soft" data-edit-event="'+esc(e.id)+'">Edit</button></div>').join("");
-  rows+=films.map(f=>'<div class="rowitem"><span class="badge lav">FILM</span><div class="grow"><b>'+esc(f.client)+'</b><small>'+(f.time?esc(f.time)+' · ':'')+esc(f.owner||"Unassigned")+(f.location?' · '+esc(f.location):'')+'</small></div><button class="soft" data-edit-film="'+esc(f.id)+'">Edit</button></div>').join("");
+  rows+=films.map(f=>'<div class="rowitem"><span class="badge lav">Filming</span><div class="grow"><b>'+esc(f.client)+'</b><small>'+(f.time?esc(f.time)+' · ':'')+esc(f.owner||"Unassigned")+(f.location?' · '+esc(f.location):'')+'</small></div><button class="soft" data-edit-film="'+esc(f.id)+'">Edit</button></div>').join("");
   host.innerHTML='<div class="mobile-week-head"><button class="week-shift" data-week-shift="-1" aria-label="Previous week">‹</button><span>'+base.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</span><span>Choose a day</span><button class="week-shift" data-week-shift="1" aria-label="Next week">›</button></div><div class="mobile-week">'+days+'</div><div class="mobile-agenda"><div class="mobile-agenda-title">'+fmt(selectedDate)+' · Daily plan</div>'+(rows||'<div class="empty">Nothing planned for this day yet.</div>')+'</div>';
 }
 
@@ -353,9 +353,9 @@ const latestNotes=[...(db.notes||[])].sort((a,b)=>(b.date||"").localeCompare(a.d
 $("homeNotes").innerHTML=latestNotes.map(n=>'<div class="rowitem"><div class="grow"><b>'+esc(n.note||n.title||"Studio note")+'</b><small>'+esc(n.client||"Studio-wide")+' · '+(n.date?fmt(n.date):"")+'</small></div></div>').join("")||'<div class="empty">Keep scripts, client ideas and reminders here.</div>';
 
 const thisMonth=db.events.filter(e=>(e.date||"").startsWith(monthKey()));$("pulse").innerHTML='<div class="metricline"><span class="note">Planned this month</span><b>'+thisMonth.length+'</b></div><div class="progress"><span style="width:'+Math.min(100,thisMonth.length*4)+'%"></span></div><div class="metricline" style="margin-top:13px"><span class="note">Published</span><b>'+thisMonth.filter(e=>e.status==="Published").length+'</b></div><div class="metricline" style="margin-top:7px"><span class="note">Tasks completed</span><b>'+db.tasks.filter(t=>t.done).length+' / '+db.tasks.length+'</b></div>';
-const term=($("clientSearch")?.value||"").toLowerCase();$("clientGrid").innerHTML=CLIENTS.filter(c=>c.toLowerCase().includes(term)).map(c=>'<div class="client" data-client="'+esc(c)+'"><span class="dot"></span><span class="eyebrow">CLIENT PROFILE</span><h3 style="margin-top:5px">'+esc(c)+'</h3><p>'+db.events.filter(e=>e.client===c).length+' content pieces · '+db.films.filter(f=>f.client===c).length+' filming visits</p><p><span class="badge blue">Open profile →</span></p></div>').join("");
+const term=($("clientSearch")?.value||"").toLowerCase();$("clientGrid").innerHTML=CLIENTS.filter(c=>c.toLowerCase().includes(term)).map(c=>'<div class="client" data-client="'+esc(c)+'"><span class="dot"></span><span class="eyebrow">Client profile</span><h3 style="margin-top:5px">'+esc(c)+'</h3><p>'+db.events.filter(e=>e.client===c).length+' content pieces · '+db.films.filter(f=>f.client===c).length+' filming visits</p><p><span class="badge blue">Open profile →</span></p></div>').join("");
 const search=($("contentSearch")?.value||"").toLowerCase(),cc=$("contentClient")?.value||"",ct=$("contentType")?.value||"",cs=$("contentStatus")?.value||"";const events=db.events.filter(e=>(!search||(e.title+" "+e.client+" "+(e.notes||"")).toLowerCase().includes(search))&&(!cc||e.client===cc)&&(!ct||e.type===ct)&&(!cs||e.status===cs)).sort((a,b)=>byDate(a,b));$("contentList").innerHTML=events.map(eventRow).join("")||'<div class="empty">No content matches those filters. Add the first piece.</div>';
-const fc=$("filmClient")?.value||"";$("filmList").innerHTML=db.films.filter(f=>!fc||f.client===fc).sort(byDate).map(f=>'<div class="rowitem"><span class="badge lav">FILM</span><div class="grow"><b>'+esc(f.client)+(f.location?" · "+esc(f.location):"")+'</b><small>'+fmt(f.date)+(f.time?" · "+esc(f.time):"")+' · '+esc(f.owner||"Unassigned")+'</small><small>'+esc(f.notes||"")+'</small></div><button class="soft" data-edit-film="'+esc(f.id)+'">Edit</button></div>').join("")||'<div class="empty">No filming visits planned yet.</div>';
+const fc=$("filmClient")?.value||"";$("filmList").innerHTML=db.films.filter(f=>!fc||f.client===fc).sort(byDate).map(f=>'<div class="rowitem"><span class="badge lav">Filming</span><div class="grow"><b>'+esc(f.client)+(f.location?" · "+esc(f.location):"")+'</b><small>'+fmt(f.date)+(f.time?" · "+esc(f.time):"")+' · '+esc(f.owner||"Unassigned")+'</small><small>'+esc(f.notes||"")+'</small></div><button class="soft" data-edit-film="'+esc(f.id)+'">Edit</button></div>').join("")||'<div class="empty">No filming visits planned yet.</div>';
 const owner=$("taskOwner")?.value||"",tf=$("taskFilter")?.value||"";$("taskList").innerHTML=db.tasks.filter(t=>(!owner||t.owner===owner)&&(!tf||(tf==="Done"?t.done:!t.done))).sort((a,b)=>(a.done-b.done)||(a.due||"9999").localeCompare(b.due||"9999")).map(taskRow).join("")||'<div class="empty">No tasks here at the moment.</div>';
 const unpaid=db.invoices.filter(i=>i.status!=="Paid");$("unpaidCount").textContent=unpaid.length;$("unpaidTotal").textContent=money(unpaid.reduce((s,i)=>s+Number(i.amount||0),0));$("paidTotal").textContent=money(db.invoices.filter(i=>i.status==="Paid").reduce((s,i)=>s+Number(i.amount||0),0));$("invoiceCount").textContent=db.invoices.length;
 $("invoiceList").innerHTML=db.invoices.map(i=>'<div class="rowitem"><span class="badge '+(i.status==="Paid"?"": "peach")+'">'+esc(i.status)+'</span><div class="grow"><b>'+esc(i.client)+'</b><small>'+esc(i.reference||i.month||"Invoice")+' · '+(i.due?fmt(i.due):"No due date")+'</small></div><b>'+money(i.amount)+'</b><select class="statusselect" data-invoice-status="'+esc(i.id)+'"><option '+(i.status==="Sent"?"selected":"")+'>Sent</option><option '+(i.status==="Unpaid"?"selected":"")+'>Unpaid</option><option '+(i.status==="Paid"?"selected":"")+'>Paid</option></select><button class="soft" data-edit-invoice="'+esc(i.id)+'">Edit</button></div>').join("")||'<div class="empty">No invoices added yet.</div>';
