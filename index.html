@@ -18,6 +18,107 @@ dialog{border:0;border-radius:23px;padding:0;width:min(560px,calc(100% - 24px));
 @media(max-width:980px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:13px;border:0;border-bottom:1px solid var(--line)}.brand{padding:2px 8px 12px;font-size:22px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidefoot{display:none}.main{padding:18px 13px}.grid2{grid-template-columns:1fr}.clientgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.top{align-items:flex-start}.top .primary{padding:9px 11px;font-size:12px}h1{font-size:24px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px}.metric{font-size:23px}.day{min-height:90px;max-height:155px;padding:5px}.weekday{font-size:9px}.event{font-size:8px;padding:3px 4px}.month{min-width:115px;font-size:12px}.clientgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.client{padding:12px}.clientdetail{grid-template-columns:1fr}.modalfields{grid-template-columns:1fr}.modalfields label.full{grid-column:auto}.panel{padding:13px}}
 </style>
+<style>
+
+:root{--bg:#f4f0e7;--paper:#fffdf8;--paper2:#faf7f0;--ink:#4b3325;--muted:#907d6d;--blue:#e2eef3;--blue2:#bfd9e4;--blue3:#7d9eac;--line:#e7dfd3;--peach:#ead8c7;--green:#e2e8dd;--lav:#e9e1d8;--red:#efdcd6;--shadow:0 12px 35px rgba(87,62,43,.08)}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,ui-rounded,system-ui,sans-serif;font-size:14px}
+.shell{grid-template-columns:224px minmax(0,1fr);background:var(--bg)}
+.side{background:#f8f5ed;border-right:1px solid #e8dfd2;padding:28px 17px}
+.brand{font-size:25px;letter-spacing:-1.3px;color:#60412e;font-weight:780}.brand small{color:#9a8877;letter-spacing:2.6px}
+.nav button{color:#796453;border-radius:13px;font-size:13px;padding:12px 14px}
+.nav button.active,.nav button:hover{background:#e2edf1;color:#4b3325}.nav button.active{box-shadow:inset 3px 0 #91b6c5}
+.main{max-width:1580px;padding:30px clamp(17px,3vw,48px) 55px}
+.top{margin-bottom:20px;align-items:center}.eyebrow{letter-spacing:1.65px;color:#9a8775;font-size:9px;font-weight:700}
+h1{font-size:29px;font-weight:730;letter-spacing:-1.25px;color:#4b3325}h2{font-size:19px;letter-spacing:-.45px;color:#523a2a}
+.sub,.note{color:#907d6d}
+.card,.panel{background:var(--paper);border:1px solid #e8e0d4;border-radius:23px;box-shadow:0 10px 28px rgba(78,56,39,.055);padding:19px}
+.primary{background:#c4dce6;color:#4c6570;border-radius:14px;font-weight:700;transition:transform .18s,background .18s}
+.primary:hover{background:#b4d2df;transform:translateY(-1px)}
+.soft,.pill,.caltools button{background:#f7f3eb;border:1px solid #e8dfd3;color:#705641;border-radius:13px}
+.badge{background:#e2e8dd;color:#5d6c56}.badge.blue{background:#e1edf2;color:#57717c}.badge.peach{background:#efe0d3;color:#805e49}
+.field{background:#fffefa;border-color:#e5ddd1;color:#523a2a;border-radius:12px}
+.day{background:#faf7f0;border-color:#eee7dd;border-radius:12px}.day.today{background:#eff6f8;border-color:#a9c7d3}
+.event{border-radius:8px;color:#4d3a2d}.event.story{background:#e4eadf}.event.post,.event.carousel{background:#eee0d3}.event.film{background:#e3eaf0}
+.event.ready{background:#dce9df}.event.inprogress{background:#f1e5d4}
+.welcome-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(235px,.65fr);gap:22px;align-items:center;padding:25px 28px;border:1px solid #e8dfd3;border-radius:27px;background:linear-gradient(112deg,#fffdf8 0%,#f8f3e9 74%,#f0f3ef 100%);box-shadow:0 12px 35px rgba(87,62,43,.06);margin-bottom:25px}
+.welcome-copy h2{font-size:clamp(25px,3vw,38px);line-height:1.1;margin:8px 0 10px;letter-spacing:-1.5px}
+.welcome-copy p{color:#8e7866;font-size:13px;max-width:480px;margin:0}
+.welcome-aside{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-summary{background:#fffdf8;border:1px solid #ebe3d8;border-radius:16px;padding:12px 11px;min-width:0}
+.mini-summary span{font-size:10px;color:#9a8775;display:block;min-height:28px}.mini-summary b{font-size:24px;color:#634832;letter-spacing:-.7px}
+.folders-section{margin:0 0 23px}.folders-heading{display:flex;align-items:end;justify-content:space-between;margin:0 2px 12px}
+.folders-heading h2{margin:3px 0 0}
+.folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.folder-card{display:flex;flex-direction:column;align-items:center;min-width:0;padding:10px 10px 12px;border:1px solid #e8dfd3;border-radius:21px;background:rgba(255,253,248,.88);box-shadow:0 8px 20px rgba(78,56,39,.045);transition:transform .2s,box-shadow .2s,border-color .2s;text-align:center}
+.folder-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(78,56,39,.09);border-color:#c5dbe3}
+.folder-art{display:block;width:min(100%,150px);aspect-ratio:1/1;border-radius:18px;background-image:url("./folder-icons.webp");background-repeat:no-repeat;background-size:300% 200%;background-color:#f2ede3;filter:drop-shadow(0 5px 5px rgba(79,54,34,.10));transition:transform .22s}
+.folder-card:hover .folder-art{transform:translateY(-2px) rotate(-1deg)}
+.art-cream{background-position:0 0}.art-tan{background-position:50% 0}.art-espresso{background-position:100% 0}.art-blue{background-position:0 100%}.art-tweed{background-position:50% 100%}.art-suede{background-position:100% 100%}
+.folder-name{font-size:13px;font-weight:750;color:#5a3d2c;margin-top:3px}.folder-caption{font-size:10px;color:#9a8878;margin-top:2px}
+.studio-metrics{margin:15px 0}.studio-metrics .card{padding:15px 17px;border-radius:19px}
+.metric{font-size:26px;color:#684a32;margin-top:4px}.metric-note{font-size:10px;color:#a08e7d;margin-top:1px}
+.dashboard-pair{margin:0 0 18px}.dashboard-pair .panel{min-width:0}
+.calendar-panel{padding:19px;margin-top:3px}.panelhead{margin-bottom:15px}
+.calendar{gap:5px}.weekday{font-size:10px;font-weight:700;color:#9a8979}.date{color:#6e523d}
+.day{min-height:112px;max-height:180px;scrollbar-color:#d6c9b9 #f8f5ef}.event{font-size:10px}
+.rowitem{border-bottom-color:#eee7dd}.statusselect{border-color:#e7dfd3;color:#725943;border-radius:9px}
+.client{background:#fffdf8;border:1px solid #e8dfd3;border-radius:20px;box-shadow:0 7px 18px rgba(78,56,39,.04)}
+.client:hover{border-color:#c5dbe3}.client h3{color:#5a3d2c}
+.progress{background:#eee9e0}.progress span{background:#9dbdca}
+.mobile-calendar{display:none}.mobile-dock,.mobile-more{display:none}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}.side{position:relative;height:auto;padding:12px 17px;border:0;border-bottom:1px solid var(--line);background:#f8f5ed}
+  .brand{padding:1px 5px 10px;font-size:22px}.side .nav{display:flex;overflow:auto;gap:4px}.sidefoot{display:none}
+  .main{padding:19px 15px 45px}
+}
+@media(max-width:680px){
+  body{font-size:13px}.shell{display:block;min-height:100vh}
+  .side{position:static;height:auto;padding:12px 16px 9px;border-bottom:1px solid #e8dfd3}
+  .brand{padding:0 2px;font-size:21px}.side .nav{display:none}
+  .main{padding:14px 13px calc(105px + env(safe-area-inset-bottom));max-width:none}
+  .top{position:sticky;top:0;z-index:20;margin:-14px -13px 15px;padding:13px 14px 11px;background:rgba(244,240,231,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,223,211,.85)}
+  .top .eyebrow{font-size:8px}.top h1{font-size:22px;margin:2px 0}.top .sub{font-size:11px}
+  #quickAdd{font-size:11px;padding:9px 11px;white-space:nowrap}
+  .welcome-panel{display:block;padding:18px 17px 15px;border-radius:22px;margin-bottom:17px}
+  .welcome-copy h2{font-size:28px;max-width:300px}.welcome-copy p{font-size:12px;line-height:1.5}
+  .welcome-aside{margin-top:16px;gap:7px}.mini-summary{padding:9px;border-radius:13px}
+  .mini-summary span{font-size:9px;min-height:24px}.mini-summary b{font-size:21px}
+  .folders-section{margin-bottom:18px}.folders-heading{margin-bottom:9px}.folders-heading h2{font-size:18px}.folders-heading .note{font-size:10px}
+  .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .folder-card{padding:7px 7px 10px;border-radius:17px}.folder-art{width:100%;max-width:148px;border-radius:13px}
+  .folder-name{font-size:12px}.folder-caption{font-size:9px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  .studio-metrics .card{padding:11px 12px;border-radius:16px}.metriclabel{font-size:9px}.metric{font-size:22px}.metric-note{font-size:9px}
+  .grid2{grid-template-columns:1fr;gap:9px}.dashboard-pair{margin-bottom:12px}
+  .panel,.calendar-panel{padding:14px;border-radius:19px}.panelhead h2{font-size:16px}.calendar-panel{margin-top:0}
+  .calendar-panel .toolbar{display:grid;grid-template-columns:1fr 1fr}.calendar-panel .toolbar button{font-size:11px;padding:9px 7px}
+  .calendar{display:none!important}.mobile-calendar{display:block}
+  .mobile-week-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:#987f69;font-size:10px}
+  .mobile-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+  .mobile-date{border:1px solid #ebe3d8;background:#faf7f0;border-radius:13px;padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#7a624e}
+  .mobile-date b{font-size:13px}.mobile-date span{font-size:8px;color:#9d8875}
+  .mobile-date.selected{background:#dcebf1;border-color:#afcbd7;color:#4a6570}
+  .mobile-date.has-items:after{content:"";width:4px;height:4px;border-radius:50%;background:#83aebb;margin-top:1px}
+  .mobile-agenda{border-top:1px solid #eee6dc;padding-top:9px}.mobile-agenda-title{font-size:12px;font-weight:750;color:#694b35;margin-bottom:6px}
+  .mobile-agenda .rowitem{padding:8px 0;gap:7px}.mobile-agenda .rowitem small{font-size:9px}.mobile-agenda .badge{font-size:8px}
+  .mobile-agenda .empty{padding:14px 7px;font-size:11px}
+  .toolbar{gap:6px}.toolbar .field{min-width:0;width:100%;font-size:11px;padding:9px}
+  .clientgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.client{padding:12px;border-radius:16px}.client p{font-size:10px}
+  .rowitem{gap:7px}.rowitem .soft{font-size:10px;padding:6px 8px}.statusselect{font-size:9px;padding:5px}
+  .mobile-dock{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:fixed;z-index:50;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;padding:8px 7px;background:rgba(255,253,248,.94);backdrop-filter:blur(18px);border:1px solid rgba(218,207,192,.95);border-radius:22px;box-shadow:0 9px 32px rgba(65,46,31,.18)}
+  .mobile-dock button{background:transparent;border:0;color:#8b7662;padding:6px 2px 5px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px}
+  .mobile-dock button .dock-icon{font-size:19px;line-height:1}
+  .mobile-dock button.active{background:#e3eff3;color:#4e6d79;font-weight:750}
+  .mobile-more{display:none;position:fixed;z-index:49;bottom:calc(77px + env(safe-area-inset-bottom));right:12px;width:min(230px,calc(100vw - 24px));padding:9px;background:rgba(255,253,248,.98);border:1px solid #e6ddd1;border-radius:18px;box-shadow:0 10px 30px rgba(65,46,31,.16)}
+  .mobile-more.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .mobile-more button{border:0;background:#f7f3eb;border-radius:11px;padding:10px 8px;text-align:left;color:#725943;font-size:11px}
+  dialog{width:calc(100% - 18px);max-height:84vh;border-radius:20px}.modalinner{padding:17px}
+  .modalfields{grid-template-columns:1fr}.modalfields label.full{grid-column:auto}
+}
+@media(min-width:681px) and (max-width:980px){.folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.folder-art{width:100%;max-width:130px}}
+
+</style>
+
 </head>
 <body>
 <div class="shell">
@@ -41,28 +142,55 @@ dialog{border:0;border-radius:23px;padding:0;width:min(560px,calc(100% - 24px));
 <header class="top"><div><div class="eyebrow" id="todayline">YOUR CREATIVE WORKSPACE</div><h1 id="pagetitle">The studio calendar.</h1><div class="sub" id="pagesub">All your clients, all in one place.</div></div><button class="primary" id="quickAdd">＋ Add content</button></header>
 
 <section class="section active" id="hq">
-<div class="panel">
-<div class="panelhead"><div><div class="eyebrow">YOUR MONTH AT A GLANCE</div><h2>Studio calendar</h2></div><div class="caltools"><button id="prev">‹</button><span class="month" id="monthLabel"></span><button id="next">›</button></div></div>
-<div class="calendar" id="calendarGrid"></div>
-<div class="toolbar"><button class="soft" data-goto="calendar">Open full calendar</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Filming visit</button></div>
+<div class="welcome-panel">
+  <div class="welcome-copy">
+    <div class="eyebrow">YOUR CREATIVE WORKSPACE · ANNECY</div>
+    <h2>Good things, neatly filed.</h2>
+    <p>One calm place for the people, plans and little details that keep Ciel Studio moving.</p>
+  </div>
+  <div class="welcome-aside">
+    <div class="mini-summary"><span>Content planned</span><b id="metricContent">0</b></div>
+    <div class="mini-summary"><span>To do</span><b id="metricTasks">0</b></div>
+    <div class="mini-summary"><span>Upcoming shoots</span><b id="metricFilms">0</b></div>
+  </div>
 </div>
-<div class="cards">
-<div class="card"><div class="metriclabel">Active clients</div><div class="metric" id="metricClients">12</div></div>
-<div class="card"><div class="metriclabel">Content planned</div><div class="metric" id="metricContent">0</div></div>
-<div class="card"><div class="metriclabel">Tasks outstanding</div><div class="metric" id="metricTasks">0</div></div>
-<div class="card"><div class="metriclabel">Upcoming shoots</div><div class="metric" id="metricFilms">0</div></div>
+<div class="folders-section">
+  <div class="folders-heading"><div><div class="eyebrow">THE STUDIO, IN ORDER</div><h2>Your folders</h2></div><span class="note">Pick one to open</span></div>
+  <div class="folder-grid">
+    <button class="folder-card" data-page="calendar"><span class="folder-art art-cream"></span><span class="folder-name">Today</span><span class="folder-caption">Your daily plan</span></button>
+    <button class="folder-card" data-page="calendar"><span class="folder-art art-tan"></span><span class="folder-name">Planner</span><span class="folder-caption">Calendar & schedule</span></button>
+    <button class="folder-card" data-page="clients"><span class="folder-art art-espresso"></span><span class="folder-name">Clients</span><span class="folder-caption">12 studio partners</span></button>
+    <button class="folder-card" data-page="content"><span class="folder-art art-blue"></span><span class="folder-name">Content</span><span class="folder-caption">Reels, posts & Stories</span></button>
+    <button class="folder-card" data-page="filming"><span class="folder-art art-tweed"></span><span class="folder-name">Filming</span><span class="folder-caption">Shoot days & visits</span></button>
+    <button class="folder-card" data-page="finance"><span class="folder-art art-suede"></span><span class="folder-name">Money</span><span class="folder-caption">Invoices & follow-ups</span></button>
+    <button class="folder-card" data-page="tasks"><span class="folder-art art-cream"></span><span class="folder-name">Ideas & notes</span><span class="folder-caption">Keep the good ideas</span></button>
+    <button class="folder-card" data-page="team"><span class="folder-art art-blue"></span><span class="folder-name">Team space</span><span class="folder-caption">Noeline & Roman</span></button>
+  </div>
 </div>
-<div class="grid2"><div class="panel"><div class="panelhead"><h2>Next up</h2><button class="soft" data-goto="tasks">All tasks</button></div><div id="taskPreview"></div></div>
-<div class="panel"><div class="panelhead"><h2>Studio pulse</h2><span class="badge blue">A little overview</span></div><div id="pulse"></div></div></div>
+<div class="cards studio-metrics">
+  <div class="card"><div class="metriclabel">Active clients</div><div class="metric" id="metricClients">12</div><div class="metric-note">People we create with</div></div>
+  <div class="card"><div class="metriclabel">Content planned</div><div class="metric" id="metricContentMirror">0</div><div class="metric-note">Across all clients</div></div>
+  <div class="card"><div class="metriclabel">Tasks outstanding</div><div class="metric" id="metricTasksMirror">0</div><div class="metric-note">Little things to finish</div></div>
+  <div class="card"><div class="metriclabel">Upcoming shoots</div><div class="metric" id="metricFilmsMirror">0</div><div class="metric-note">Visits in the diary</div></div>
+</div>
+<div class="grid2 dashboard-pair">
+  <div class="panel"><div class="panelhead"><div><div class="eyebrow">A FEW PRIORITIES</div><h2>To do</h2></div><button class="soft" data-goto="tasks">See all</button></div><div id="taskPreview"></div></div>
+  <div class="panel"><div class="panelhead"><div><div class="eyebrow">THE STUDIO TODAY</div><h2>Studio pulse</h2></div><span class="badge blue">A little overview</span></div><div id="pulse"></div></div>
+</div>
+<div class="panel calendar-panel">
+  <div class="panelhead"><div><div class="eyebrow">ALL CLIENTS, ONE VIEW</div><h2>Studio calendar</h2></div><div class="caltools"><button id="prev">‹</button><span class="month" id="monthLabel"></span><button id="next">›</button></div></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="mobile-calendar" id="mobileCalHome"></div>
+  <div class="toolbar"><button class="soft" data-goto="calendar">Open planner</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Filming visit</button></div>
+</div>
 </section>
 
-<section class="section" id="calendar">
-<div class="panel"><div class="panelhead"><div><div class="eyebrow">ALL CLIENTS TOGETHER</div><h2>Content calendar</h2></div><div class="caltools"><button id="prev2">‹</button><span class="month" id="monthLabel2"></span><button id="next2">›</button></div></div>
+<section class="section" id="calendar"><div class="panel calendar-panel">
+<div class="panelhead"><div><div class="eyebrow">ALL CLIENTS TOGETHER</div><h2>Content calendar</h2></div><div class="caltools"><button id="prev2">‹</button><span class="month" id="monthLabel2"></span><button id="next2">›</button></div></div>
 <div class="toolbar"><select class="field" id="calendarClient"><option value="">All clients</option></select><select class="field" id="calendarStatus"><option value="">All statuses</option><option>Planned</option><option>In progress</option><option>Ready</option><option>Published</option></select></div>
-<div class="calendar" id="calendarGrid2"></div>
-<div class="tiny" style="margin-top:10px">Every item stays visible inside its day. Scroll within a date when the schedule is full.</div></div>
-<div class="toolbar"><button class="primary" id="addContent2">＋ Plan content</button><button class="soft" id="addFilm2">＋ Add filming visit</button></div>
-</section>
+<div class="calendar" id="calendarGrid2"></div><div class="mobile-calendar" id="mobileCalPlanner"></div>
+<div class="tiny" style="margin-top:10px">Every item stays visible in its day. On mobile, choose a date to see its agenda.</div></div>
+<div class="toolbar"><button class="primary" id="addContent2">＋ Plan content</button><button class="soft" id="addFilm2">＋ Add filming visit</button></div></section>
 
 <section class="section" id="clients">
 <div class="toolbar"><input class="field" id="clientSearch" placeholder="Find a client…"><button class="soft" id="newClientNote">＋ Add a studio note</button></div>
@@ -128,20 +256,39 @@ const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(db));render();}cat
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const iso=d=>{let x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
 const today=()=>iso(new Date());
+let selectedDate=today();
 const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"No date";
 const money=n=>"€"+Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const monthKey=()=>iso(viewDate).slice(0,7);
 const byDate=(a,b)=>(a.date||"").localeCompare(b.date||"")||(a.time||"").localeCompare(b.time||"");
-function go(page){currentPage=page;document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["The studio calendar.","All your clients, all in one place."],calendar:["The content calendar.","A clear view of every client and every post."],clients:["Your people.","A little home for every client."],content:["The content bank.","Plan it, make it, publish it."],filming:["Out in the field.","Your upcoming shoots and filming visits."],tasks:["Things to get done.","Keep the little moving pieces together."],finance:["Money matters.","Invoices and follow-ups."],team:["The studio team.","A little check-in for Noeline and Roman."],reports:["Studio insights.","A quick look at the work moving through the studio."],settings:["Workspace settings.","Backups, installation and account setup."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content"; }
+function go(page){currentPage=page;closeMobileMore();document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["The studio calendar.","All your clients, all in one place."],calendar:["The content calendar.","A clear view of every client and every post."],clients:["Your people.","A little home for every client."],content:["The content bank.","Plan it, make it, publish it."],filming:["Out in the field.","Your upcoming shoots and filming visits."],tasks:["Things to get done.","Keep the little moving pieces together."],finance:["Money matters.","Invoices and follow-ups."],team:["The studio team.","A little check-in for Noeline and Roman."],reports:["Studio insights.","A quick look at the work moving through the studio."],settings:["Workspace settings.","Backups, installation and account setup."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content";updateMobileDock(); }
 $("nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
 function setSelect(id,items,first){let el=$(id);if(!el)return;let val=el.value;el.innerHTML='<option value="">'+first+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");el.value=val;}
 function calendar(target,label,filter){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7)),todayStr=today();$(label).textContent=viewDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});let out=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>'<div class="weekday">'+x+'</div>').join("");for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=iso(d);let ev=db.events.filter(e=>e.date===ds&&(!filter.client||e.client===filter.client)&&(!filter.status||e.status===filter.status)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));let fs=db.films.filter(f=>f.date===ds&&(!filter.client||f.client===filter.client)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));let bits=ev.map(e=>'<button class="event '+eventClass(e)+'" data-edit-event="'+esc(e.id)+'" title="'+esc(e.client+" · "+e.title+" · "+e.status)+'">'+(e.time?esc(e.time)+" · ":"")+esc(e.client.split(" ")[0])+': '+esc(e.title)+'</button>').join("")+fs.map(f=>'<button class="event film" data-edit-film="'+esc(f.id)+'">🎥 '+esc(f.client.split(" ")[0])+(f.time?" · "+esc(f.time):"")+'</button>').join("");out+='<div class="day '+(d.getMonth()!==m?"muted ":"")+(ds===todayStr?"today":"")+'"><div class="date">'+d.getDate()+'</div>'+bits+'</div>';}$(target).innerHTML=out;}
 function eventClass(e){return (e.type==="Story"?"story":e.type==="Post"?"post":e.type==="Carousel"?"carousel":"")+(e.status==="Published"?" published":e.status==="Ready"?" ready":e.status==="In progress"?" inprogress":"");}
+
+function renderMobileCalendar(target,filter){
+  const host=$(target);if(!host)return;
+  const base=new Date(selectedDate+"T12:00:00");
+  const start=new Date(base);start.setDate(base.getDate()-((base.getDay()+6)%7));
+  const shortDays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let days="";
+  for(let i=0;i<7;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);const ds=iso(d);
+    const has=db.events.some(e=>e.date===ds&&(!filter.client||e.client===filter.client)&&(!filter.status||e.status===filter.status))||db.films.some(f=>f.date===ds&&(!filter.client||f.client===filter.client));
+    days+='<button class="mobile-date '+(ds===selectedDate?'selected ':'')+(has?'has-items':'')+'" data-select-date="'+ds+'"><span>'+shortDays[i]+'</span><b>'+d.getDate()+'</b></button>';
+  }
+  const ev=db.events.filter(e=>e.date===selectedDate&&(!filter.client||e.client===filter.client)&&(!filter.status||e.status===filter.status)).sort(byDate);
+  const films=db.films.filter(f=>f.date===selectedDate&&(!filter.client||f.client===filter.client)).sort(byDate);
+  let rows=ev.map(e=>'<div class="rowitem"><span class="badge blue">'+esc(e.type)+'</span><div class="grow"><b>'+esc(e.title)+'</b><small>'+esc(e.client)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.status)+'</small></div><button class="soft" data-edit-event="'+esc(e.id)+'">Edit</button></div>').join("");
+  rows+=films.map(f=>'<div class="rowitem"><span class="badge lav">FILM</span><div class="grow"><b>'+esc(f.client)+'</b><small>'+(f.time?esc(f.time)+' · ':'')+esc(f.owner||"Unassigned")+(f.location?' · '+esc(f.location):'')+'</small></div><button class="soft" data-edit-film="'+esc(f.id)+'">Edit</button></div>').join("");
+  host.innerHTML='<div class="mobile-week-head"><span>'+base.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</span><span>Choose a day</span></div><div class="mobile-week">'+days+'</div><div class="mobile-agenda"><div class="mobile-agenda-title">'+fmt(selectedDate)+' · Daily plan</div>'+(rows||'<div class="empty">Nothing planned for this day yet.</div>')+'</div>';
+}
+
 function taskRow(t){return '<div class="rowitem"><input type="checkbox" class="check" data-complete-task="'+esc(t.id)+'" '+(t.done?'checked':'')+'><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc(t.client||"Studio task")+' · '+esc(t.owner||"Unassigned")+' · '+(t.due?fmt(t.due):"No due date")+' · '+esc(t.priority||"Normal")+'</small></div><button class="soft" data-edit-task="'+esc(t.id)+'">Edit</button></div>';}
 function eventRow(e){return '<div class="rowitem"><span class="badge '+(e.status==="Published"?"":e.status==="Ready"?"":"blue")+'">'+esc(e.type)+'</span><div class="grow"><b>'+esc(e.title)+'</b><small>'+esc(e.client)+' · '+fmt(e.date)+(e.time?" · "+esc(e.time):"")+' · '+esc(e.owner||"Unassigned")+'</small></div><select class="statusselect" data-status-event="'+esc(e.id)+'"><option '+(e.status==="Planned"?"selected":"")+'>Planned</option><option '+(e.status==="In progress"?"selected":"")+'>In progress</option><option '+(e.status==="Ready"?"selected":"")+'>Ready</option><option '+(e.status==="Published"?"selected":"")+'>Published</option></select><button class="soft" data-edit-event="'+esc(e.id)+'">Edit</button></div>';}
-function render(){const filter={client:$("calendarClient")?.value||"",status:$("calendarStatus")?.value||""};calendar("calendarGrid","monthLabel",{});calendar("calendarGrid2","monthLabel2",filter);
-$("metricClients").textContent=CLIENTS.length;$("metricContent").textContent=db.events.length;$("metricTasks").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilms").textContent=db.films.filter(f=>f.date>=today()).length;
+function render(){const filter={client:$("calendarClient")?.value||"",status:$("calendarStatus")?.value||""};calendar("calendarGrid","monthLabel",{});calendar("calendarGrid2","monthLabel2",filter);renderMobileCalendar("mobileCalHome",{});renderMobileCalendar("mobileCalPlanner",filter);
+$("metricClients").textContent=CLIENTS.length;$("metricContent").textContent=db.events.length;$("metricTasks").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilms").textContent=db.films.filter(f=>f.date>=today()).length;$("metricContentMirror").textContent=db.events.length;$("metricTasksMirror").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilmsMirror").textContent=db.films.filter(f=>f.date>=today()).length;
 $("taskPreview").innerHTML=db.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,5).map(taskRow).join("")||'<div class="empty">Nothing urgent. Enjoy the breathing room.</div>';
 const thisMonth=db.events.filter(e=>(e.date||"").startsWith(monthKey()));$("pulse").innerHTML='<div class="metricline"><span class="note">Planned this month</span><b>'+thisMonth.length+'</b></div><div class="progress"><span style="width:'+Math.min(100,thisMonth.length*4)+'%"></span></div><div class="metricline" style="margin-top:13px"><span class="note">Published</span><b>'+thisMonth.filter(e=>e.status==="Published").length+'</b></div><div class="metricline" style="margin-top:7px"><span class="note">Tasks completed</span><b>'+db.tasks.filter(t=>t.done).length+' / '+db.tasks.length+'</b></div>';
 const term=($("clientSearch")?.value||"").toLowerCase();$("clientGrid").innerHTML=CLIENTS.filter(c=>c.toLowerCase().includes(term)).map(c=>'<div class="client" data-client="'+esc(c)+'"><span class="dot"></span><span class="eyebrow">CLIENT PROFILE</span><h3 style="margin-top:5px">'+esc(c)+'</h3><p>'+db.events.filter(e=>e.client===c).length+' content pieces · '+db.films.filter(f=>f.client===c).length+' filming visits</p><p><span class="badge blue">Open profile →</span></p></div>').join("");
@@ -200,9 +347,9 @@ function quickAction(){if(currentPage==="tasks")openTask();else if(currentPage==
 $("quickAdd").onclick=quickAction;["addContent","addContent2","addContent3"].forEach(id=>$(id).onclick=()=>openContent());["addFilm","addFilm2","addFilm3"].forEach(id=>$(id).onclick=()=>openFilm());$("addTask").onclick=()=>openTask();$("addInvoice").onclick=()=>openInvoice();$("newClientNote").onclick=addNote;
 $("editorForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const v=Object.fromEntries(new FormData(e.currentTarget).entries());if(editorSave)editorSave(v);$("editor").close();});
 $("closeEditor").onclick=$("cancelEditor").onclick=()=>$("editor").close();
-function shiftMonth(n){viewDate.setMonth(viewDate.getMonth()+n);render();}["prev","prev2"].forEach(id=>$(id).onclick=()=>shiftMonth(-1));["next","next2"].forEach(id=>$(id).onclick=()=>shiftMonth(1));
+function shiftMonth(n){viewDate.setMonth(viewDate.getMonth()+n);const d=new Date(selectedDate+"T12:00:00");selectedDate=iso(new Date(viewDate.getFullYear(),viewDate.getMonth(),Math.min(d.getDate(),new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0).getDate())));render();}["prev","prev2"].forEach(id=>$(id).onclick=()=>shiftMonth(-1));["next","next2"].forEach(id=>$(id).onclick=()=>shiftMonth(1));
 ["calendarClient","calendarStatus","contentClient","contentType","contentStatus","filmClient","taskOwner","taskFilter"].forEach(id=>$(id).addEventListener("change",render));["clientSearch","contentSearch"].forEach(id=>$(id).addEventListener("input",render));
-document.addEventListener("click",e=>{let el=e.target.closest("[data-edit-event]");if(el){openContent(el.dataset.editEvent);return;}el=e.target.closest("[data-edit-film]");if(el){openFilm(el.dataset.editFilm);return;}el=e.target.closest("[data-edit-task]");if(el){openTask(el.dataset.editTask);return;}el=e.target.closest("[data-edit-invoice]");if(el){openInvoice(el.dataset.editInvoice);return;}el=e.target.closest("[data-client]");if(el){openClient(el.dataset.client);}});
+document.addEventListener("click",e=>{let day=e.target.closest("[data-select-date]");if(day){selectedDate=day.dataset.selectDate;render();return;}let folder=e.target.closest(".folder-card[data-page]");if(folder){go(folder.dataset.page);return;}let el=e.target.closest("[data-edit-event]");if(el){openContent(el.dataset.editEvent);return;}el=e.target.closest("[data-edit-film]");if(el){openFilm(el.dataset.editFilm);return;}el=e.target.closest("[data-edit-task]");if(el){openTask(el.dataset.editTask);return;}el=e.target.closest("[data-edit-invoice]");if(el){openInvoice(el.dataset.editInvoice);return;}el=e.target.closest("[data-client]");if(el){openClient(el.dataset.client);}});
 document.addEventListener("change",e=>{let el=e.target;if(el.matches("[data-complete-task]")){let t=db.tasks.find(x=>x.id===el.dataset.completeTask);if(t){t.done=el.checked;if(el.checked&& !t.pointed){db.points[t.owner]=(db.points[t.owner]||0)+1;t.pointed=true;}else if(!el.checked&&t.pointed){db.points[t.owner]=Math.max(0,(db.points[t.owner]||0)-1);t.pointed=false;}save();}}if(el.matches("[data-status-event]")){let t=db.events.find(x=>x.id===el.dataset.statusEvent);if(t){t.status=el.value;save();}}if(el.matches("[data-invoice-status]")){let t=db.invoices.find(x=>x.id===el.dataset.invoiceStatus);if(t){t.status=el.value;save();}}});
 $("calendarClient").addEventListener("change",render);$("calendarStatus").addEventListener("change",render);$("contentClient").addEventListener("change",render);$("clientGrid").addEventListener("click",()=>{});
 document.querySelectorAll(".punch").forEach(b=>b.onclick=()=>{let p=b.dataset.person;if(!db.punch[p]||!db.punch[p].active){db.punch[p]={active:true,since:new Date().toISOString()};}else{db.punch[p].active=false;db.punch[p].lastOut=new Date().toISOString();}save();});
@@ -211,7 +358,33 @@ $("importData").addEventListener("change",async e=>{let f=e.target.files[0];if(!
 $("installApp").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else alert("On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On desktop: use the install icon in your browser’s address bar if available.");};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});
 $("todayline").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+
+function updateMobileDock(){document.querySelectorAll("#mobileDock [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));}
+function closeMobileMore(){$("mobileMore")?.classList.remove("open");}
+$("mobileDock").addEventListener("click",e=>{
+  const more=e.target.closest("#mobileMoreButton");
+  if(more){$("mobileMore").classList.toggle("open");return;}
+  const b=e.target.closest("[data-page]");
+  if(b){go(b.dataset.page);closeMobileMore();updateMobileDock();}
+});
+$("mobileMore").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){go(b.dataset.page);closeMobileMore();updateMobileDock();}});
+document.addEventListener("click",e=>{if(!e.target.closest("#mobileDock")&&!e.target.closest("#mobileMore"))closeMobileMore();});
+
 setSelect("calendarClient",CLIENTS,"All clients");setSelect("contentClient",CLIENTS,"All clients");setSelect("filmClient",CLIENTS,"All clients");render();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
+
+<div class="mobile-more" id="mobileMore">
+<button data-page="content">▧ &nbsp; Content bank</button><button data-page="filming">◉ &nbsp; Filming</button>
+<button data-page="finance">€ &nbsp; Finance</button><button data-page="team">♡ &nbsp; Team space</button>
+<button data-page="reports">⌁ &nbsp; Reports</button><button data-page="settings">⚙ &nbsp; Settings</button>
+</div>
+<nav class="mobile-dock" id="mobileDock" aria-label="Main navigation">
+<button data-page="hq" class="active"><span class="dock-icon">⌂</span><span>Home</span></button>
+<button data-page="calendar"><span class="dock-icon">▦</span><span>Planner</span></button>
+<button data-page="clients"><span class="dock-icon">▤</span><span>Clients</span></button>
+<button data-page="tasks"><span class="dock-icon">☑</span><span>Tasks</span></button>
+<button id="mobileMoreButton"><span class="dock-icon">···</span><span>More</span></button>
+</nav>
+
 </body></html>
