@@ -295,8 +295,8 @@ const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric"
 const money=n=>"€"+Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const monthKey=()=>iso(viewDate).slice(0,7);
 const byDate=(a,b)=>(a.date||"").localeCompare(b.date||"")||(a.time||"").localeCompare(b.time||"");
-function go(page){currentPage=page;closeMobileMore();document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["Good morning, Ciel Studio.","All the moving pieces, neatly filed."],calendar:["The planner.","A clear view of every client and every post."],clients:["Your people.","A little home for every client."],content:["The content library.","Plan it, make it, publish it."],filming:["Out in the field.","Your upcoming shoots and filming visits."],tasks:["Today, and what’s next.","Keep the little moving pieces together."],finance:["Money matters.","Invoices and follow-ups."],team:["The studio team.","A little check-in for Noeline and Roman."],reports:["Studio insights.","A considered look at the work moving through the studio."],settings:["Workspace settings.","Backups, installation and account setup."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content";updateMobileDock(); }
-$("nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
+function go(page){currentPage=page;closeMobileMore();document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={hq:["Today","Your studio, at a glance."],calendar:["Planner","A clear view of every client and every post."],clients:["Clients","A little home for every client."],content:["Content bank","Plan it, make it, publish it."],filming:["Filming","Your upcoming shoots and visits."],tasks:["Tasks & ideas","Keep the little moving pieces together."],finance:["Finance","Invoices and follow-ups."],team:["Team space","A little check-in for Noeline and Roman."],reports:["Insights","A clear look at the work moving through the studio."],settings:["Settings","Backups and workspace preferences."]};$("pagetitle").textContent=titles[page][0];$("pagesub").textContent=titles[page][1];$("quickAdd").textContent=page==="tasks"?"＋ Add task":page==="filming"?"＋ Add visit":page==="finance"?"＋ Add invoice":"＋ Add content";updateMobileDock(); }
+$("addHomeNote").addEventListener("click",addNote);\n$("nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
 function setSelect(id,items,first){let el=$(id);if(!el)return;let val=el.value;el.innerHTML='<option value="">'+first+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");el.value=val;}
 function calendar(target,label,filter){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7)),todayStr=today();$(label).textContent=viewDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});let out=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>'<div class="weekday">'+x+'</div>').join("");for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=iso(d);let ev=db.events.filter(e=>e.date===ds&&(!filter.client||e.client===filter.client)&&(!filter.status||e.status===filter.status)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));let fs=db.films.filter(f=>f.date===ds&&(!filter.client||f.client===filter.client)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));let bits=ev.map(e=>'<button class="event '+eventClass(e)+'" data-edit-event="'+esc(e.id)+'" title="'+esc(e.client+" · "+e.title+" · "+e.status)+'">'+(e.time?esc(e.time)+" · ":"")+esc(e.client.split(" ")[0])+': '+esc(e.title)+'</button>').join("")+fs.map(f=>'<button class="event film" data-edit-film="'+esc(f.id)+'">🎥 '+esc(f.client.split(" ")[0])+(f.time?" · "+esc(f.time):"")+'</button>').join("");out+='<div class="day '+(d.getMonth()!==m?"muted ":"")+(ds===todayStr?"today":"")+'"><div class="date">'+d.getDate()+'</div>'+bits+'</div>';}$(target).innerHTML=out;}
@@ -323,16 +323,33 @@ function taskRow(t){return '<div class="rowitem"><input type="checkbox" class="c
 function eventRow(e){return '<div class="rowitem"><span class="badge '+(e.status==="Published"?"":e.status==="Ready"?"":"blue")+'">'+esc(e.type)+'</span><div class="grow"><b>'+esc(e.title)+'</b><small>'+esc(e.client)+' · '+fmt(e.date)+(e.time?" · "+esc(e.time):"")+' · '+esc(e.owner||"Unassigned")+'</small></div><select class="statusselect" data-status-event="'+esc(e.id)+'"><option '+(e.status==="Planned"?"selected":"")+'>Planned</option><option '+(e.status==="In progress"?"selected":"")+'>In progress</option><option '+(e.status==="Ready"?"selected":"")+'>Ready</option><option '+(e.status==="Published"?"selected":"")+'>Published</option></select><button class="soft" data-edit-event="'+esc(e.id)+'">Edit</button></div>';}
 function render(){const filter={client:$("calendarClient")?.value||"",status:$("calendarStatus")?.value||""};calendar("calendarGrid","monthLabel",{});calendar("calendarGrid2","monthLabel2",filter);renderMobileCalendar("mobileCalHome",{});renderMobileCalendar("mobileCalPlanner",filter);
 $("metricContent").textContent=db.events.length;$("metricTasks").textContent=db.tasks.filter(t=>!t.done).length;$("metricFilms").textContent=db.films.filter(f=>f.date>=today()).length;
-$("taskPreview").innerHTML=db.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,5).map(taskRow).join("")||'<div class="empty">Nothing urgent. Enjoy the breathing room.</div>';
 
-$("homeSchedule").innerHTML=(()=>{
-  const items=[
-    ...db.events.filter(e=>e.date===today()).map(e=>({kind:"content",time:e.time||"",title:e.title,client:e.client,status:e.status,id:e.id,type:e.type})),
-    ...db.films.filter(f=>f.date===today()).map(f=>({kind:"film",time:f.time||"",title:"Filming visit",client:f.client,status:f.location||"Shoot day",id:f.id,type:"FILM"}))
-  ].sort((a,b)=>(a.time||"").localeCompare(b.time||""));
-  if(!items.length)return '<div class="empty">A little breathing room today. Add a post or a filming visit when you’re ready.</div>';
-  return items.map(x=>'<div class="rowitem"><span class="badge '+(x.kind==="film"?"lav":"blue")+'">'+esc(x.type)+'</span><div class="grow"><b>'+esc(x.title)+'</b><small>'+esc(x.client)+(x.time?" · "+esc(x.time):"")+' · '+esc(x.status)+'</small></div><button class="soft" '+(x.kind==="film"?'data-edit-film="'+esc(x.id)+'"':'data-edit-event="'+esc(x.id)+'"')+'>Open</button></div>').join("");
-})();
+const pendingTasks=db.tasks.filter(t=>!t.done).sort((a,b)=>{
+ const rank={Urgent:0,High:1,Normal:2,Low:3};
+ return (rank[a.priority]??2)-(rank[b.priority]??2)||(a.due||"9999").localeCompare(b.due||"9999");
+});
+$("priorityList").innerHTML=pendingTasks.slice(0,3).map(taskRow).join("")||'<div class="empty">Your priorities will appear here.</div>';
+$("taskPreview").innerHTML=pendingTasks.slice(3,8).map(taskRow).join("")||'<div class="empty">Nothing else on the list. Enjoy the breathing room.</div>';
+
+const nextFilm=db.films.filter(f=>f.date>=today()).sort(byDate)[0];
+$("nextFilmValue").textContent=nextFilm?nextFilm.client:"Nothing booked";
+$("nextFilmMeta").textContent=nextFilm?fmt(nextFilm.date)+(nextFilm.time?" · "+nextFilm.time:""):"Your next shoot will appear here";
+$("metricTasks").textContent=pendingTasks.length;
+$("metricContent").textContent=db.events.filter(e=>e.status!=="Published").length;
+
+const todayItems=[
+ ...db.events.filter(e=>e.date===today()).map(e=>({kind:"content",time:e.time||"",title:e.title,client:e.client,status:e.status,id:e.id,type:e.type})),
+ ...db.films.filter(f=>f.date===today()).map(f=>({kind:"film",time:f.time||"",title:"Filming visit",client:f.client,status:f.location||"Shoot day",id:f.id,type:"Filming"}))
+].sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+$("homeSchedule").innerHTML=todayItems.length
+ ? '<div class="schedule-list">'+todayItems.map(x=>'<div class="schedule-item"><div class="schedule-time">'+(x.time?esc(x.time):"Any time")+'</div><div class="schedule-rail"><span class="schedule-dot"></span></div><div class="schedule-card '+(x.kind==="film"?"film":"")+'"><b>'+esc(x.title)+'</b><small>'+esc(x.client)+' · '+esc(x.status)+'</small></div></div>').join("")+'</div>'
+ : '<div class="empty">Nothing scheduled for today. Your diary is clear.</div>';
+
+const upcoming=db.events.filter(e=>e.date>=today()&&e.status!=="Published").sort(byDate).slice(0,4);
+$("homePublishing").innerHTML=upcoming.map(eventRow).join("")||'<div class="empty">No upcoming content yet. Plan your next post when you’re ready.</div>';
+
+const latestNotes=[...(db.notes||[])].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,3);
+$("homeNotes").innerHTML=latestNotes.map(n=>'<div class="rowitem"><div class="grow"><b>'+esc(n.note||n.title||"Studio note")+'</b><small>'+esc(n.client||"Studio-wide")+' · '+(n.date?fmt(n.date):"")+'</small></div></div>').join("")||'<div class="empty">Keep scripts, client ideas and reminders here.</div>';
 
 const thisMonth=db.events.filter(e=>(e.date||"").startsWith(monthKey()));$("pulse").innerHTML='<div class="metricline"><span class="note">Planned this month</span><b>'+thisMonth.length+'</b></div><div class="progress"><span style="width:'+Math.min(100,thisMonth.length*4)+'%"></span></div><div class="metricline" style="margin-top:13px"><span class="note">Published</span><b>'+thisMonth.filter(e=>e.status==="Published").length+'</b></div><div class="metricline" style="margin-top:7px"><span class="note">Tasks completed</span><b>'+db.tasks.filter(t=>t.done).length+' / '+db.tasks.length+'</b></div>';
 const term=($("clientSearch")?.value||"").toLowerCase();$("clientGrid").innerHTML=CLIENTS.filter(c=>c.toLowerCase().includes(term)).map(c=>'<div class="client" data-client="'+esc(c)+'"><span class="dot"></span><span class="eyebrow">CLIENT PROFILE</span><h3 style="margin-top:5px">'+esc(c)+'</h3><p>'+db.events.filter(e=>e.client===c).length+' content pieces · '+db.films.filter(f=>f.client===c).length+' filming visits</p><p><span class="badge blue">Open profile →</span></p></div>').join("");
@@ -401,7 +418,7 @@ $("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type
 $("importData").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data||!Array.isArray(data.events)||!Array.isArray(data.tasks))throw new Error("Invalid backup");db=Object.assign(fresh(),data);save();alert("Backup imported on this device.");}catch(err){alert("This backup file could not be read.");}e.target.value="";});
 $("installApp").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else alert("On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On desktop: use the install icon in your browser’s address bar if available.");};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});
-$("todayline").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+$("todayline").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 
 function updateMobileDock(){document.querySelectorAll("#mobileDock [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));}
 function closeMobileMore(){$("mobileMore")?.classList.remove("open");}
