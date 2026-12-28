@@ -244,19 +244,16 @@ dialog::backdrop{background:rgba(58,43,30,.38);backdrop-filter:blur(4px)}
   </div>
   <div class="workspace-chip"><span class="workspace-orb">CS</span><span><b>Ciel Studio</b><small>Team workspace</small></span><span class="workspace-chevron">⌄</span></div>
   <nav class="nav" id="nav" aria-label="Studio navigation">
-  <div class="nav-caption">YOUR WORKSPACE</div>
-  <button class="active" data-page="hq"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
-  <button data-page="calendar"><span class="nav-icon">▦</span><span class="nav-label">Planner</span></button>
-  <button data-page="clients"><span class="nav-icon">▤</span><span class="nav-label">Clients</span></button>
-  <div class="nav-caption nav-caption-spaced">MAKE & MANAGE</div>
-  <button data-page="content"><span class="nav-icon">✳</span><span class="nav-label">Content bank</span></button>
-  <button data-page="filming"><span class="nav-icon">◉</span><span class="nav-label">Filming</span></button>
-  <button data-page="tasks"><span class="nav-icon">☷</span><span class="nav-label">Tasks & ideas</span></button>
-  <button data-page="finance"><span class="nav-icon">€</span><span class="nav-label">Finance</span></button>
-  <div class="nav-caption nav-caption-spaced">THE STUDIO</div>
-  <button data-page="team"><span class="nav-icon">♡</span><span class="nav-label">Team space</span></button>
-  <button data-page="reports"><span class="nav-icon">⌁</span><span class="nav-label">Insights</span></button>
-  <button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
+<button class="active" data-page="hq"><span class="nav-icon">⌂</span><span class="nav-label">Today</span></button>
+<button data-page="calendar"><span class="nav-icon">▦</span><span class="nav-label">Planner</span></button>
+<button data-page="clients"><span class="nav-icon">▤</span><span class="nav-label">Clients</span></button>
+<button data-page="content"><span class="nav-icon">✳</span><span class="nav-label">Content bank</span></button>
+<button data-page="filming"><span class="nav-icon">◉</span><span class="nav-label">Filming</span></button>
+<button data-page="tasks"><span class="nav-icon">☷</span><span class="nav-label">Tasks & ideas</span></button>
+<button data-page="finance"><span class="nav-icon">€</span><span class="nav-label">Finance</span></button>
+<button data-page="team"><span class="nav-icon">♡</span><span class="nav-label">Team space</span></button>
+<button data-page="reports"><span class="nav-icon">⌁</span><span class="nav-label">Insights</span></button>
+<button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
 </nav>
   <div class="side-footer">
     <div class="team-avatars"><span>N</span><span>R</span></div>
@@ -265,81 +262,32 @@ dialog::backdrop{background:rgba(58,43,30,.38);backdrop-filter:blur(4px)}
   </div>
 </aside>
 <main class="main">
-<header class="top">
-  <div class="top-copy">
-    <div class="eyebrow" id="todayline">YOUR CREATIVE WORKSPACE</div>
-    <h1 id="pagetitle">Good morning, Ciel Studio.</h1>
-    <div class="sub" id="pagesub">All the moving pieces, neatly filed.</div>
-  </div>
-  <div class="top-actions">
-    <div class="top-team" aria-label="Studio team"><span>N</span><span>R</span></div>
-    <button class="primary" id="quickAdd">＋ Add content</button>
-  </div>
-</header>
+<header class="top"><div class="top-copy"><div class="eyebrow" id="todayline">Monday, 28 December</div><h1 id="pagetitle">Today</h1><div class="sub" id="pagesub">Your studio, at a glance.</div></div><div class="top-actions"><div class="top-team" aria-label="Studio team"><span>N</span><span>R</span></div><button class="primary" id="quickAdd">＋ Add content</button></div></header>
 
 <section class="section active" id="hq">
-  <div class="today-strip">
-    <div class="today-note">
-      <span class="eyebrow">A CALM PLACE TO GET THINGS DONE</span>
-      <p>Your clients, content and studio plans — all filed in one place.</p>
+  <div class="home-summary">
+    <div class="summary-item"><span class="summary-label">Next filming</span><b id="nextFilmValue">Nothing booked</b><small id="nextFilmMeta">Your next shoot will appear here</small></div>
+    <div class="summary-item"><span class="summary-label">Tasks to finish</span><b id="metricTasks">0</b><small>Across the studio</small></div>
+    <div class="summary-item"><span class="summary-label">Content to publish</span><b id="metricContent">0</b><small>Still in the pipeline</small></div>
+  </div>
+  <div class="today-columns">
+    <div class="today-left">
+      <section class="panel today-panel"><div class="panelhead"><div><h2>Top 3</h2><p class="panel-description">The things that matter most today.</p></div><button class="text-link" data-goto="tasks">View tasks →</button></div><div id="priorityList"></div></section>
+      <section class="panel today-panel"><div class="panelhead"><div><h2>To do</h2><p class="panel-description">Everything else on your list.</p></div><button class="text-link" data-goto="tasks">See all →</button></div><div id="taskPreview"></div></section>
+      <section class="panel today-panel"><div class="panelhead"><div><h2>Studio notes</h2><p class="panel-description">Ideas and reminders worth keeping.</p></div><button class="soft" id="addHomeNote">＋ Add note</button></div><div id="homeNotes"></div></section>
     </div>
-    <div class="today-stats">
-      <div class="today-stat"><span>Content planned</span><b id="metricContent">0</b></div>
-      <div class="today-stat"><span>To do</span><b id="metricTasks">0</b></div>
-      <div class="today-stat"><span>Upcoming shoots</span><b id="metricFilms">0</b></div>
+    <div class="today-right">
+      <section class="panel schedule-panel"><div class="panelhead"><div><h2>Schedule</h2><p class="panel-description">A clear view of today’s work.</p></div><button class="soft" data-goto="calendar">Open planner</button></div><div id="homeSchedule"></div></section>
+      <section class="panel upcoming-panel"><div class="panelhead"><div><h2>Coming up</h2><p class="panel-description">Content planned for the next few days.</p></div><button class="text-link" data-goto="content">Content bank →</button></div><div id="homePublishing"></div></section>
+      <section class="panel studio-pulse"><div class="panelhead"><div><h2>This month</h2><p class="panel-description">A little look at how the studio is moving.</p></div></div><div id="pulse"></div></section>
     </div>
   </div>
-
-  <section class="folders-section">
-    <div class="section-heading">
-      <div><div class="eyebrow">OPEN A FOLDER</div><h2>Your studio, neatly filed.</h2></div>
-      <span class="section-aside">Eight little spaces for the work</span>
-    </div>
-    <div class="folder-grid">
-      <button class="folder-card" data-page="tasks"><span class="folder-art art-ivory"></span><span class="folder-name">Today</span></button>
-      <button class="folder-card" data-page="calendar"><span class="folder-art art-cognac"></span><span class="folder-name">Week & planner</span></button>
-      <button class="folder-card" data-page="clients"><span class="folder-art art-croc"></span><span class="folder-name">Clients</span></button>
-      <button class="folder-card" data-page="content"><span class="folder-art art-powder"></span><span class="folder-name">Content bank</span></button>
-      <button class="folder-card" data-page="filming"><span class="folder-art art-tweed"></span><span class="folder-name">Filming</span></button>
-      <button class="folder-card" data-page="finance"><span class="folder-art art-cocoa"></span><span class="folder-name">Money</span></button>
-      <button class="folder-card" data-page="tasks"><span class="folder-art art-quilt"></span><span class="folder-name">Ideas & notes</span></button>
-      <button class="folder-card" data-page="team"><span class="folder-art art-stitch"></span><span class="folder-name">Team space</span></button>
-    </div>
+  <section class="panel calendar-panel home-calendar">
+    <div class="panelhead"><div><h2>Studio calendar</h2><p class="panel-description">Every client, all in one place.</p></div><div class="caltools"><button id="prev" aria-label="Previous month">‹</button><span class="month" id="monthLabel"></span><button id="next" aria-label="Next month">›</button></div></div>
+    <div class="calendar" id="calendarGrid"></div><div class="mobile-calendar" id="mobileCalHome"></div>
+    <div class="calendar-footer"><button class="soft" data-goto="calendar">Open full planner</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Add filming visit</button></div>
   </section>
-
-  <div class="home-board">
-    <div class="panel home-list-panel">
-      <div class="panelhead">
-        <div><div class="eyebrow">THE LITTLE THINGS FIRST</div><h2>Today’s priorities</h2></div>
-        <button class="text-link" data-goto="tasks">See all <span>→</span></button>
-      </div>
-      <div id="taskPreview"></div>
-    </div>
-    <div class="panel home-list-panel">
-      <div class="panelhead">
-        <div><div class="eyebrow">WHAT’S ON THE STUDIO DIARY</div><h2>Today’s schedule</h2></div>
-        <button class="text-link" data-goto="calendar">Planner <span>→</span></button>
-      </div>
-      <div id="homeSchedule"></div>
-    </div>
-  </div>
-
-  <div class="panel pulse-panel">
-    <div class="panelhead"><div><div class="eyebrow">A LITTLE MONTHLY OVERVIEW</div><h2>Studio pulse</h2></div><span class="soft-note">At a glance</span></div>
-    <div id="pulse"></div>
-  </div>
-
-  <div class="panel calendar-panel home-calendar">
-    <div class="panelhead">
-      <div><div class="eyebrow">ALL CLIENTS, ONE VIEW</div><h2>Studio calendar</h2></div>
-      <div class="caltools"><button id="prev" aria-label="Previous month">‹</button><span class="month" id="monthLabel"></span><button id="next" aria-label="Next month">›</button></div>
-    </div>
-    <div class="calendar" id="calendarGrid"></div>
-    <div class="mobile-calendar" id="mobileCalHome"></div>
-    <div class="calendar-footer"><button class="soft" data-goto="calendar">Open full planner</button><button class="primary" id="addContent">＋ Plan content</button><button class="soft" id="addFilm">＋ Filming visit</button></div>
-  </div>
 </section>
-
 <section class="section" id="calendar"><div class="panel calendar-panel">
 <div class="panelhead"><div><div class="eyebrow">ALL CLIENTS TOGETHER</div><h2>Content calendar</h2></div><div class="caltools"><button id="prev2">‹</button><span class="month" id="monthLabel2"></span><button id="next2">›</button></div></div>
 <div class="toolbar"><select class="field" id="calendarClient"><option value="">All clients</option></select><select class="field" id="calendarStatus"><option value="">All statuses</option><option>Planned</option><option>In progress</option><option>Ready</option><option>Published</option></select></div>
