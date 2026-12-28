@@ -1,4 +1,4 @@
-const CACHE = "ciel-studio-hq-v1";
+const CACHE = "ciel-studio-hq-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
